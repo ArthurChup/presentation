@@ -2,6 +2,10 @@
 
 Projet Data Films (Le Wagon, décembre 2026).
 
+## Format
+Slides en **16:10 (1920 × 1200)**, pour les écrans de l'oral : la hauteur gagnée sur le 16:9 est répartie entre les espaces vides de chaque slide (`js/hauteur.js`), sans changer la taille des éléments. Sur un écran 16:9, des bandes blanches apparaissent sur les côtés.
+La version 16:9 validée le 10/12 est conservée dans la branche `version-16x9-10dec`.
+
 ## Ouvrir
 Double-cliquer sur `index.html` (Chrome conseillé), puis **F** pour le plein écran.
 Aucune connexion internet n'est nécessaire. Garder le dossier entier (ne pas déplacer `index.html` seul).
@@ -32,7 +36,7 @@ Aucune connexion internet n'est nécessaire. Garder le dossier entier (ne pas d�
 
 ## Mise à jour
 Les textes et positions se modifient dans le deck Claude Slides ; `outils/build.py` régénère `index.html`
-et recopie la page du moteur. Pour récupérer la dernière version : `git pull`.
+et recopie la page du moteur, puis `outils/hauteur.py` recalcule la répartition en 16:10. Pour récupérer la dernière version : `git pull`.
 
 À tester la veille sur l'ordinateur de la présentation, en plein écran.
 

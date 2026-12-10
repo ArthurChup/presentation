@@ -2,6 +2,7 @@ import json, re, os, glob, shutil, html
 # Régénère index.html à partir de l'export du deck Claude Slides (outils/src) et
 # recopie la page du moteur (dépôt recommandations) dans moteur/index.html.
 # Usage : python3 outils/build.py   (variables facultatives : IMGDIR, RECO)
+H=1200  # hauteur des slides : 1080 = 16:9, 1200 = 16:10 (écrans de l'oral)
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=ROOT+'/outils/src'; OUT=ROOT
 IMGDIR=os.environ.get('IMGDIR','')  # images du deck absentes de img/ (nouvelles images)
@@ -39,7 +40,7 @@ def convert_connectors(s):
     s=re.sub(r'<x-connector([^>]*)></x-connector>',rep,s)
     if lines:
         col=lines[0][4]
-        svg=('<svg class="connectors" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" '
+        svg=(f'<svg class="connectors" viewBox="0 0 1920 {H}" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" '
              f'markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{col}"/></marker></defs>'+
              ''.join(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{w}" marker-end="url(#fl)"/>' for x1,y1,x2,y2,c,w in lines)+'</svg>')
         s=s.replace('</section>',svg+'\n</section>')
@@ -148,7 +149,7 @@ page=f'''<!DOCTYPE html>
 <script src="lib/plotly/plotly.min.js"></script>
 <script>
 Reveal.initialize({{
-  width:1920, height:1080, margin:0, minScale:0.1, maxScale:3,
+  width:1920, height:{H}, margin:0, minScale:0.1, maxScale:3,
   center:false, hash:true, controls:false, progress:true, slideNumber:false,
   transition:'slide', transitionSpeed:'default', backgroundTransition:'none',
   autoAnimateDuration:0.8,
@@ -159,6 +160,7 @@ Reveal.initialize({{
 <script src="js/moteur.js"></script>
 <script src="js/nuage3d.js"></script>
 <script src="js/cadre-nav.js"></script>
+<script src="js/hauteur.js"></script>
 </body>
 </html>
 '''

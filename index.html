@@ -77,7 +77,7 @@
 <p id="34de1420" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:60px;height:67px;width:42px;box-sizing:border-box;transform:translate(-50%, -50%);top:calc(50% + 0px);left:calc(50% + 265.01px)">=</p>
 <p id="d272b1b8" style="box-sizing:border-box;position:absolute;width:284px;font-family:Roboto, Arial, sans-serif;font-size:33px;font-weight:700;line-height:1.25;transform:translateX(-50%);top:285px;left:calc(50% + 619px)">Une base enrichie</p>
 <aside class="notes">Arthur. Message : TMDB est notre seule source pour décrire les films ; des autres sites, on ne prend que la note moyenne (et le nombre de votes). Chaque site a ses propres identifiants : IMDb est relié directement (l’identifiant IMDb est dans TMDB) ; SensCritique et AlloCiné ont demandé un rapprochement film par film (titre, année, réalisateur, durée), complété par Wikidata et What’s on? ; Letterboxd vient de l’API What’s on?, pour les films les plus connus. MovieLens est différent : chaque note y est rattachée à une personne, c’est ce qui permettra de décrire des goûts. Nombres de films = films avec une note sur le site. 151 560 spectateurs ont noté au moins un de nos films ; 102 322 en ont noté au moins 20.</aside>
-<svg class="connectors" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker></defs><line x1="492.0" y1="389.0" x2="688.0" y2="430.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="525.0" x2="688.0" y2="505.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="687.0" x2="688.0" y2="580.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="847.0" x2="688.0" y2="655.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/></svg>
+<svg class="connectors" viewBox="0 0 1920 1200" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker></defs><line x1="492.0" y1="389.0" x2="688.0" y2="430.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="525.0" x2="688.0" y2="505.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="687.0" x2="688.0" y2="580.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="847.0" x2="688.0" y2="655.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/></svg>
 </section>
 <section id="barbie-oppenheimer" class="cr">
 <p class="eyebrow">1 · Un bon film, c’est un film qui marche ?</p>
@@ -366,7 +366,7 @@
 <script src="lib/plotly/plotly.min.js"></script>
 <script>
 Reveal.initialize({
-  width:1920, height:1080, margin:0, minScale:0.1, maxScale:3,
+  width:1920, height:1200, margin:0, minScale:0.1, maxScale:3,
   center:false, hash:true, controls:false, progress:true, slideNumber:false,
   transition:'slide', transitionSpeed:'default', backgroundTransition:'none',
   autoAnimateDuration:0.8,
@@ -377,5 +377,6 @@ Reveal.initialize({
 <script src="js/moteur.js"></script>
 <script src="js/nuage3d.js"></script>
 <script src="js/cadre-nav.js"></script>
+<script src="js/hauteur.js"></script>
 </body>
 </html>
