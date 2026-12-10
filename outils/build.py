@@ -74,10 +74,10 @@ def fragment_motif(s, motif, k):
     return s[:m.start()]+t+s[m.end():]
 
 # --- slides 10-11 : liste des 8 axes dessinée en vrais axes (étiquettes aux deux bouts d'une flèche double)
-AXES=[('Grand spectacle','films confidentiels',1),('Films encensés','films mal notés',1),
-      ('Familial, animation','polar, thriller',1),('Romance','frisson (horreur, mystère)',1),
-      ('Comédie grand public','imaginaire',0),('Films portés par une actrice','polar',0),
-      ('Guerre et histoire','Comédies',0),('Curiosité','évasion romanesque',0)]
+AXES=[('Grand spectacle','Films confidentiels',1),('Films encensés','Films mal notés',1),
+      ('Familial, Animation','Polar, Thriller',1),('Romance','Frisson (Horreur, Mystère)',1),
+      ('Comédie grand public','Imaginaire',0),('Films portés par une actrice','Polar',0),
+      ('Guerre et Histoire','Comédies',0),('Curiosité','Évasion romanesque',0)]
 AX_X0, AX_X1, AX_Y0, AX_PAS = 1039, 1792, 250, 78
 def axes_liste(classe='', n=8, x0=AX_X0, x1=AX_X1, y0=AX_Y0, pas=AX_PAS):
     AX_X0, AX_X1 = x0, x1
@@ -130,7 +130,8 @@ MOTEUR='''<div id="moteur" data-prevent-swipe>
 
 FADE={'pop-moyens','b4cf614a'}
 sections=[]
-for i,sid in enumerate(deck['order'],1):
+ORDRE=[x for x in deck['order'] if x!='a353e631']  # slide 11 fusionnée dans la 10 (cadre rouge en dernier)
+for i,sid in enumerate(ORDRE,1):
     s=open(f'{SRC}/slides/{sid}.html',encoding='utf-8').read().strip()
     s=re.sub(r'/_blob/([0-9a-f]{32})',blob,s)
     s=s.replace('<aside>','<aside class="notes">')
@@ -168,6 +169,8 @@ for i,sid in enumerate(deck['order'],1):
             s=s.replace('</section>', '<div class="calcul fragment" data-fragment-index="1" style="position:absolute;left:663px;top:596px;transform:translateX(-50%)"></div>\n</section>')
             s=fragment_motif(s, r'<p [^>]*>(?=8<)', 2)
             s=fragment(s, 'ebcf2915', 2)
+            s=s.replace('</section>', '<div class="x-shape fragment" data-fragment-index="4" id="29bce7fd" style="position:absolute;border-radius:24px;top:%dpx;left:%dpx;width:%dpx;height:%dpx;border:5px solid #a61414;box-sizing:border-box"></div>\n</section>'
+                     % (AX_Y0-30, AX_X0-26, AX_X1-AX_X0+52, 2*AX_PAS+48+30+14))
         else:
             s=s.replace('</section>', axes_liste()+'\n</section>')
             # cadre rouge recalé sur les 3 premiers axes

@@ -84,15 +84,6 @@
     el.style.transition = "height .6s ease";
   });
 
-  // Slides 10 ↔ 11 (même mise en page) : pas de transition entre elles, seul le cadre rouge apparaît
-  const PAIRE = ["axes", "a353e631"];
-  Reveal.on("beforeslidechange", ev => {
-    const de = Reveal.getCurrentSlide(), vers = Reveal.getSlide(ev.indexh, ev.indexv || 0);
-    const sansTransition = de && vers && PAIRE.includes(de.id) && PAIRE.includes(vers.id);
-    PAIRE.forEach(id => { const s = document.getElementById(id); if (!s) return;
-      if (sansTransition) s.setAttribute("data-transition", "none"); else s.removeAttribute("data-transition"); });
-  });
-
   ["ready", "slidechanged", "fragmentshown", "fragmenthidden"].forEach(ev => Reveal.on(ev, synchroniser));
   if (Reveal.isReady()) synchroniser();
 })();
