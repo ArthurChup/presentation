@@ -64,6 +64,15 @@ def fragment(s, ident, k):
     t=t.replace(' id="',' data-fragment-index="%d" id="'%k,1)
     return s[:m.start()]+t+s[m.end():]
 
+def fragment_motif(s, motif, k):
+    """Comme fragment(), pour la balise ouvrante trouvée par le motif (regex sur la balise seule)."""
+    m=re.search(motif, s); assert m, motif
+    t=m.group(0)
+    if ' class="' in t: t=t.replace(' class="',' class="fragment ',1)
+    else: t=re.sub(r'^<(\w+)', r'<\1 class="fragment"', t)
+    t=re.sub(r'^<(\w+)', r'<\1 data-fragment-index="%d"'%k, t)
+    return s[:m.start()]+t+s[m.end():]
+
 # --- matrices HTML (slides 15 et 16) ---
 STOPS=['#67001f','#b2182b','#d6604d','#f4a582','#fddbc7','#f7f7f7','#d1e5f0','#92c5de','#4393c3','#2166ac','#053061']
 def hx(c): return tuple(int(c[i:i+2],16) for i in (1,3,5))
@@ -119,6 +128,12 @@ for i,sid in enumerate(deck['order'],1):
             for i in ids: s=fragment(s,i,k)
         s=s.replace('<svg class="connectors"','<svg class="connectors fragment chargement" data-fragment-index="3"')
         s=s.replace('id="6b154ba0" style="','id="6b154ba0" data-h0="358" data-grow-at="4" style="')
+    if sid=='star-audience':
+        # arrivée : titre + ligne tête d'affiche ; 1 : ligne réalisateur phare ; 2 : bloc parité
+        s=fragment_motif(s, r'<p [^>]*>(?=Avec réalisateur)', 0)
+        s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>× 20<)', 0)
+        s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>\+7 %<)', 0)
+        s=fragment(s, '21559b31', 1)
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
