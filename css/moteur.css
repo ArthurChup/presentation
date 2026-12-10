@@ -1,0 +1,17 @@
+/* Slide 14 : moteur interactif (reprend la mise en page du GIF) */
+#moteur{position:absolute;left:128px;top:300px;width:1664px;height:500px;display:flex;font-family:'Roboto',Arial,sans-serif;color:#14213D}
+#moteur .m-left{width:640px;flex:none;padding-right:64px;border-right:4px solid #D3D9E1;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+#moteur .m-right{flex:1;padding-left:72px;min-width:0}
+#moteur .m-s{margin:0}
+#moteur .m-b{display:flex;justify-content:space-between;font-size:37px;color:#4A5568;margin-top:10px}
+#moteur input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;background:#D3D9E1;border-radius:7px;outline:none;margin:22px 0 4px;cursor:pointer}
+#moteur input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:48px;height:48px;border-radius:50%;background:#1F5F8B;border:6px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);cursor:grab}
+#moteur input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#1F5F8B;border:6px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);cursor:grab}
+#moteur .m-nom{font-size:64px;font-weight:700;line-height:1.15;white-space:nowrap;transition:color .3s}
+#moteur .m-cert{font-size:37px;color:#4A5568;margin:8px 0 40px;white-space:nowrap}
+#moteur .m-bars{display:flex;flex-direction:column}
+#moteur .m-row{display:grid;grid-template-columns:440px 1fr 110px;align-items:center;gap:20px;height:66px;font-size:37px}
+#moteur .m-n{white-space:nowrap}
+#moteur .m-bar{height:28px;background:#E2E6EC;border-radius:14px;overflow:hidden}
+#moteur .m-bar i{display:block;height:100%;border-radius:14px;width:0;transition:width .25s ease}
+#moteur .m-v{text-align:right;color:#4A5568}

@@ -1,0 +1,67 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-08T09:37:35Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "roboto": {
+      "family": "Roboto",
+      "href": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "barbie",
+    "donnees",
+    "barbie-oppenheimer",
+    "1e5c5e6c",
+    "pop-moyens",
+    "b4cf614a",
+    "star-audience",
+    "france-intl",
+    "axes",
+    "a353e631",
+    "profils",
+    "42517a2e",
+    "moteur-v1",
+    "moteur-v2",
+    "36bea390",
+    "moteur-v3",
+    "conclusion"
+  ],
+  "sections": {
+    "fin": {
+      "description": "Conclusion : il n'y a pas un bon film, mais des critères et des publics.",
+      "start": "conclusion"
+    },
+    "intro": {
+      "description": "Le point de départ : un même film, des notes et un succès qui ne disent pas la même chose ; ce qu'on appelle un film, et les données réunies.",
+      "start": "cover"
+    },
+    "marche": {
+      "description": "Un bon film, c'est un film qui marche ? Popularité, rentabilité, têtes d'affiche, prédiction avant la sortie.",
+      "start": "pop-moyens"
+    },
+    "note": {
+      "description": "Un bon film, c'est un film bien noté ? Mais par qui : public français, exigence de chaque site.",
+      "start": "france-intl"
+    },
+    "vous": {
+      "before": null,
+      "description": "Un bon film pour vous : publics des sites, MovieLens, profils de spectateurs et moteur de recommandation, étape par étape.",
+      "start": "axes"
+    }
+  },
+  "title": "Qu'est-ce qu'un bon film ? — brouillon v2"
+}

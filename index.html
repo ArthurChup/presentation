@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu’est-ce qu’on regarde ce soir ? — Projet Data Films</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/adapt.css">
+<link rel="stylesheet" href="css/moteur.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="cover" class="dark cover">
+<p class="eyebrow">Projet de fin de formation Data Analyst · Le Wagon Nantes</p>
+<h1 style="width:1591px;box-sizing:border-box;font-size:108px" data-fit="grow">Qu’est-ce qu’on regarde ce soir ?</h1>
+<p class="source">Arthur · Jacquinot · Mathias · Stéphania — décembre 2026</p>
+<p class="lead" data-fit="grow" id="8c6eed1f" style="font-weight:600;font-style:normal;letter-spacing:0;text-transform:none;position:absolute;width:1664px;box-sizing:border-box;left:50%;font-size:56px;line-height:1.1;transform:translate(-50%, -50%);top:calc(50% - 188.35px)">Beaucoup de films, beaucoup de plateformes, comment s'y retrouver ?</p>
+<img src="img/d95190fdc8252cf8a75d3340d12ce38f.webp" id="3ac068cd" style="position:absolute;top:583px;left:128px;width:274px;height:75px;object-fit:contain;box-sizing:border-box">
+<img src="img/adcdf88bab426347af5a2195fe832e82.webp" id="030c1e2f" style="position:absolute;width:244.44px;height:101.22px;top:717px;left:143px;object-fit:contain">
+<img src="img/e1647233f49db2511ba8fbb8d8d10546.webp" id="b191560b" style="position:absolute;width:268.89px;height:138.39px;bottom:284px;left:682px;object-fit:contain">
+<img src="img/124f1b649432757831431d5445d9e6e1.webp" id="800f6389" style="position:absolute;width:337.78px;height:170.23px;top:453px;left:402px;object-fit:contain">
+<img src="img/e8f04156ed6f4ff266c91e0b62a3f814.webp" id="d7b2e0c7" style="position:absolute;top:533.16px;object-fit:contain;left:1026px;width:198px;height:193px;box-sizing:border-box">
+<img src="img/4114d1b7e42125b8372d16923ed7b7f4.webp" id="43e6793a" style="position:absolute; top:818.38px; left:433.31px; width:275.9px; height:87.3px; object-fit:contain">
+<img src="img/1bf42af6eb3c10fda49c4be0985335bb.webp" id="ef7ea118" style="position:absolute;width:243.9px;height:92.11px;object-fit:contain;top:796px;left:1171px">
+<img src="img/f80aa55013dcbfb83b4d8a2be9de135e.webp" id="56897ed8" style="position:absolute;width:242.03px;height:55px;object-fit:contain;top:796px;right:101px">
+<img src="img/1086b0325ad08517a9a867b59dcf6a26.webp" id="b5b15674" style="position:absolute;width:216.2px;height:130.86px;object-fit:contain;top:511px;right:101px">
+<img src="img/ffc3597dc1157a15312676e1001ae2a4.webp" id="a19897f3" style="position:absolute;width:216.2px;height:161.52px;object-fit:contain;top:422px;left:1246px">
+<p id="e7c8dd91" style="box-sizing:border-box;position:absolute;left:402px;width:304.17px;height:138.01px;font-family:Roboto, Arial, sans-serif;font-weight:600;font-style:normal;line-height:1.1;letter-spacing:0;text-align:center;text-transform:none;top:680px;font-size:42px" data-fit="grow">Bases de films</p>
+<p id="5aa444bf" style="box-sizing:border-box;position:absolute;width:304.17px;height:138.01px;font-family:Roboto, Arial, sans-serif;font-weight:600;font-style:normal;line-height:1.1;letter-spacing:0;text-align:center;text-transform:none;top:642px;left:1273px;font-size:42px" data-fit="grow">Plateformes de streaming</p>
+<aside class="notes">Ouverture : une question simple que tout le monde se pose. « Bon » peut vouloir dire rentable, populaire, bien noté… ou fait pour vous. Phrase sur le streaming : les recommandations de Netflix, Prime Video ou Disney+ ne puisent que dans leur propre catalogue et mettent en avant leurs productions ; notre moteur, lui, part des notes laissées par les spectateurs, sans catalogue à vendre. [Ordre de passage à caler avec le groupe.]</aside>
+</section>
+<section id="barbie">
+<p class="eyebrow">Point de départ</p>
+<h2>Exemple Barbie, pourquoi tant de différences ?</h2>
+<p class="source">Notes relevées dans notre base (novembre 2026) ; recettes : TMDB.</p>
+<img src="img/539b64f4d43f6c5f98e375c3ba82d142.webp" id="4661434a" style="position:absolute;transform:translateY(-50%);width:337px;height:62px;background:#ffffff;box-sizing:border-box;top:calc(50% + 164.2px);left:174px">
+<img src="img/478d36ff5e6d53e1f6e7683afc27ec1e.webp" id="aabcdddd" style="position:absolute;width:247.78px;height:138.56px;top:635px;left:547px;object-fit:contain">
+<img src="img/90a41da7aaa69c97ae00ddf8f9f67189.webp" id="43d1cda4" style="position:absolute;width:215.56px;height:103px;transform:translate(-50%, -50%);top:calc(50% + 164.19px);left:calc(50% + 39.5px)">
+<img src="img/6d3d4bfe979c07d9855179250b8f6943.webp" id="41a3a875" style="position:absolute;width:222.28px;height:69.08px;transform:translateY(-50%);top:calc(50% + 164.2px);left:1545.5px;object-fit:contain">
+<img src="img/231c7348756ba97542d43e3718e20964.webp" id="5ea03602" style="position:absolute;width:251.14px;height:143.97px;top:632px;left:1202.5px;object-fit:contain">
+<p id="501c4445" style="box-sizing:border-box; position:absolute; top:242.63px; left:128px; width:756.44px; height:112.64px; font-family:Roboto, Arial, sans-serif; font-size:120px; font-weight:600; font-style:normal; line-height:1.05; letter-spacing:0; text-transform:none">Notes moyennes /10</p>
+<p id="ef5fe6cc" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:120px;font-weight:600;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;left:213px;padding:33px;color:#a61414;border-radius:21px;transform:translateY(-50%);box-sizing:border-box;top:calc(50% - 26px);border:14px solid #141413">5,4</p>
+<p id="c2e85590" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:120px;font-weight:600;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;left:541.5px;padding:33px;color:#a65e14;border-radius:21px;transform:translateY(-50%);box-sizing:border-box;top:calc(50% - 26px);border:14px solid #141413">5,8</p>
+<p id="703b4a02" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:120px;font-weight:600;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;left:870px;padding:33px;color:#a59500;border-radius:21px;transform:translateY(-50%);box-sizing:border-box;top:calc(50% - 26px);border:14px solid #141413">6,8</p>
+<p id="207ca964" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:120px;font-weight:600;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;left:1198.5px;padding:33px;color:#24aa34;border-radius:21px;transform:translateY(-50%);box-sizing:border-box;top:calc(50% - 26px);border:14px solid #141413">7,4</p>
+<p id="d234ab7f" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:120px;font-weight:600;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;left:1527px;padding:33px;color:#048504;border-radius:21px;transform:translateY(-50%);box-sizing:border-box;top:calc(50% - 26px);border:14px solid #141413">8,4</p>
+<aside class="notes">Accroche. Faire deviner la note avant de l’afficher. [À vérifier : AlloCiné 2,8 dans notre relevé, 2,9 dans le jeu de juin 2026 : harmoniser.] Message : la note seule ne dit ni si un film a marché, ni s’il vous plaira.</aside>
+</section>
+<section id="donnees" class="cr">
+<p class="eyebrow">Nos données</p>
+<h2>TMDB, notre base de référence</h2>
+<div class="box" style="padding:32px 36px;border-top:none;border:8px solid #1f5f8b;top:50%;left:50%;width:412px;height:324px;transform:translate(-50%, -50%);box-sizing:border-box" id="e2-1xvt53">
+<img src="img/e7bc514875310edce6f1ddbaa0695fd4.png" alt="Logo TMDB (The Movie Database)" style="object-fit:contain;transform:translate(-2px, -4px);width:342px;height:253px;box-sizing:border-box;flex:0 0 auto">
+</div>
+<img src="img/94e2f4f74495f13114f53e8761c8b3f0.webp" id="ac1241ec" style="position:absolute; top:791.22px; left:145px; width:285px; height:110.99px">
+<img src="img/47f2ed433f5929613683ce3a5ff8a21f.webp" id="6cdc57c5" style="position:absolute; top:459.62px; left:180.16px; width:214.68px; height:129.99px">
+<img src="img/84505ae76b77eea9f3a1c63ff42202b5.webp" id="9f23d068" style="position:absolute; top:358.63px; left:128px; width:319px; height:60.01px">
+<img src="img/b76a36a407fabf8be082cb44e3afec6e.webp" id="b0d3eb69" style="position:absolute; top:624.69px; left:172.5px; width:229.87px; height:124px">
+<p id="df1e3a51" style="box-sizing:border-box; position:absolute; top:285.01px; left:50%; width:284px; font-family:Roboto, Arial, sans-serif; font-size:33px; font-weight:700; line-height:1.25; transform:translateX(-50%)">Une base centrale</p>
+<p id="6f63f934" style="box-sizing:border-box; position:absolute; top:285.01px; left:calc(50% - 672.5px); width:177.67px; height:41.25px; font-family:Roboto, Arial, sans-serif; font-size:33px; font-weight:700; line-height:1.25; transform:translateX(-50%)">Des notes</p>
+
+
+
+
+<div class="x-shape" id="6b154ba0" style="position:absolute;background:#e2e6ec;border-radius:24px;transform:translateY(-50%);top:calc(50% + 0.01px);right:52px;width:578px;height:358px;box-sizing:border-box"></div>
+<p id="d14a32a8" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;width:294px;height:109px;box-sizing:border-box;transform:translate(-50%, -50%);font-size:60px;top:calc(50% + 13.7px);left:calc(50% + 433.02px)">179 330</p>
+<p id="15798c73" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:60px;transform:translate(-50%, -50%);height:76px;top:calc(50% + 91px);left:calc(50% + 521.67px);width:336px;box-sizing:border-box">2000 - 2025</p>
+<p id="3188d095" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-style:normal;transform:translateX(-50%);font-size:60px;width:250px;box-sizing:border-box;flex:0 1 auto;top:403px;left:calc(50% + 455.03px)">684 517</p>
+<p id="83648657" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:40px;transform:translateX(-50%);width:106px;height:41px;box-sizing:border-box;top:419px;left:calc(50% + 649.85px)">films</p>
+<p id="adb7f354" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;transform:translateX(-50%);font-size:35px;width:277px;height:49px;box-sizing:border-box;top:516px;left:calc(50% + 718.31px)">longs métrages</p>
+<p id="36f06924" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:60px;transform:translate(-50%, -50%);top:calc(50% + 306.72px);left:calc(50% - 121.17px);width:109px;height:64px;box-sizing:border-box">+50</p>
+<p id="c091f433" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:35px;right:674px;bottom:210px;width:352px;height:79px;box-sizing:border-box">infos par film (genre, popularité, note, budget, recette, etc.)</p>
+<p id="b6966e2b" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:60px;height:67px;transform:translate(-50%, -50%);top:calc(50% + 0px);left:calc(50% - 387.51px);width:42px;box-sizing:border-box">+</p>
+<p id="34de1420" data-fit="grow" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-weight:700;line-height:1.2;text-align:right;color:#14213d;font-size:60px;height:67px;width:42px;box-sizing:border-box;transform:translate(-50%, -50%);top:calc(50% + 0px);left:calc(50% + 265.01px)">=</p>
+<p id="d272b1b8" style="box-sizing:border-box;position:absolute;width:284px;font-family:Roboto, Arial, sans-serif;font-size:33px;font-weight:700;line-height:1.25;transform:translateX(-50%);top:285px;left:calc(50% + 619px)">Une base enrichie</p>
+<aside class="notes">Arthur. Message : TMDB est notre seule source pour décrire les films ; des autres sites, on ne prend que la note moyenne (et le nombre de votes). Chaque site a ses propres identifiants : IMDb est relié directement (l’identifiant IMDb est dans TMDB) ; SensCritique et AlloCiné ont demandé un rapprochement film par film (titre, année, réalisateur, durée), complété par Wikidata et What’s on? ; Letterboxd vient de l’API What’s on?, pour les films les plus connus. MovieLens est différent : chaque note y est rattachée à une personne, c’est ce qui permettra de décrire des goûts. Nombres de films = films avec une note sur le site. 151 560 spectateurs ont noté au moins un de nos films ; 102 322 en ont noté au moins 20.</aside>
+<svg class="connectors" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker></defs><line x1="492.0" y1="389.0" x2="688.0" y2="430.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="525.0" x2="688.0" y2="505.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="687.0" x2="688.0" y2="580.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/><line x1="492.0" y1="847.0" x2="688.0" y2="655.0" stroke="#1e8449" stroke-width="6.0" marker-end="url(#fl)"/></svg>
+</section>
+<section id="barbie-oppenheimer" class="cr">
+<p class="eyebrow">1 · Un bon film, c’est un film qui marche ?</p>
+<h2><span style="color:#e0218a">Barbie</span> VS Oppenheimer</h2>
+<div class="bo-leg"><p style="font-size:30px"><span style="color:#E0218A">■</span> Barbie</p><p style="font-size:30px"><span style="color:#3B3B3B">■</span> Oppenheimer</p><p class="bo-legnote">Sortis le même jour, le 21 juillet 2023 · en gras, le gagnant</p></div>
+<div class="bo-row fragment" style="padding:26px 0;grid-template-columns:330px 860px 430px"><div><p class="bo-lab" style="font-size:36px">Recettes</p><p class="bo-sub">mondiales</p></div><div class="bo-bars" style="gap:12px"><div class="bo-bar"><div style="width:640px;height:48px;background:#E0218A;border-radius:6px"></div><p class="bo-val" style="font-size:32px;font-weight:700">1 447 M$</p></div><div class="bo-bar"><div style="width:421px;height:48px;background:#3B3B3B;border-radius:6px"></div><p class="bo-val" style="font-size:32px">952 M$</p></div></div><p class="bo-com" style="font-size:28px">Barbie rapporte 495 M$ de plus : n° 1 de 2023.</p></div><div class="bo-row fragment" style="padding:26px 0;grid-template-columns:330px 860px 430px"><div><p class="bo-lab" style="font-size:36px">Note du public</p></div><div class="bo-bars" style="gap:12px"><div class="bo-bar"><div style="height:48px;background:#E0218A;border-radius:6px;width:510px;flex:0 0 auto;box-sizing:border-box"></div><p class="bo-val" style="font-size:32px">6,9</p></div><div class="bo-bar"><div style="width:640px;height:48px;background:#3B3B3B;border-radius:6px"></div><p class="bo-val" style="font-size:32px;font-weight:700">8,0</p></div></div><p class="bo-com" style="font-size:28px">Le public préfère Oppenheimer.</p></div><div class="bo-row fragment" style="padding:26px 0;border-top:3px solid #A65E14;grid-template-columns:330px 860px 430px"><div><p class="bo-lab" style="font-size:36px">Popularité</p></div><div class="bo-bars" style="gap:12px"><div class="bo-bar"><div style="width:450px;height:48px;background:#E0218A;border-radius:6px"></div><p class="bo-val" style="font-size:32px">27,7</p></div><div class="bo-bar"><div style="width:640px;height:48px;background:#3B3B3B;border-radius:6px"></div><p class="bo-val" style="font-size:32px;font-weight:700">39,4</p></div></div><p class="bo-com" style="font-size:28px;color:#14213D;font-weight:600">Oppenheimer est plus populaire.</p></div>
+<p class="takeaway fragment" style="font-size:40px;margin-top:36px;color:#14213D"><b style="color:#E0218A">Barbie</b> rapporte plus, mais <b style="color:#3B3B3B">Oppenheimer</b> est mieux noté et plus populaire.</p>
+<p class="source" id="e2-1ochchz">Données TMDB : recettes, note des spectateurs TMDB, popularité au jour de la collecte</p>
+<aside class="notes">Stéphania. Une ligne apparaît à chaque clic, puis la conclusion. Barbie gagne sur l’argent : 1 447 M$ de recettes contre 952 M$. Oppenheimer gagne sur la note du public (8,0 contre 6,9) et sur la popularité TMDB (39,4 contre 27,7). Chute : le film qui a le plus rapporté n’est pas le plus populaire, car la popularité TMDB mesure l’activité sur le site (votes, visites, listes), pas l’argent. À dire si on vous le demande : budgets de 145 M$ et 100 M$, soit une rentabilité proche (environ 10 $ rapportés pour 1 $ investi pour les deux).</aside>
+</section>
+<section id="1e5c5e6c" data-flat style="background:#ffffff">
+  <p id="c6ce48dd" style="position:absolute; top:47px; left:58px; width:1664px; font-family:Roboto, Arial, sans-serif; font-size:24px; font-weight:600; line-height:1.2; letter-spacing:1px; text-transform:uppercase; color:#a65e14">1 · Un bon film, c’est un film qui marche ?</p>
+  <h2 id="e9903f65" data-fit="grow" style="position:absolute; top:75.8px; left:58px; width:1664px; font-family:Roboto, Arial, sans-serif; font-size:76px; font-weight:600; line-height:1.1; color:#14213d">La popularité c'est quoi ?</h2>
+  <p id="8ea2de5c" style="position:absolute; top:906px; left:305.91px; width:642.62px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25">Score "maison" propre à chaque plateforme</p>
+  <p id="f7ad8df4" style="position:absolute; top:839.44px; left:1017.31px; width:826px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25">Score qui varie avec le temps</p>
+  <p id="79dd6d60" style="position:absolute; top:905.9px; right:159.09px; width:661.23px; height:87.36px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25">Dépend des interactions sur le site (nombre de vues de la fiche du film, nombre de votes)</p>
+  <img src="img/9724b64c30d24a504508166259cc6cef.webp" id="df80088a" data-crop="1.0001 50% 100%" style="position:absolute; top:calc(50% - 4.31px); left:305.91px; width:1460.55px; height:690px; transform:translateY(-50%)">
+  <p id="b383593a" style="position:absolute; top:1012.95px; right:491.39px; width:328.92px; height:45.52px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25">Evolue dans le temps</p>
+</section>
+<section data-transition="fade" id="pop-moyens" class="cr">
+<p class="eyebrow" style="transform:translate(-70px, -49px)">1 · Un bon film, c’est un film qui marche ?</p>
+<h2 data-fit="grow" style="font-size:76px;transform:translate(-70px, -61px)">La popularité c'est quoi ?</h2>
+<p id="25cb21f2" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.25;width:716px;height:96px;box-sizing:border-box;top:190px;right:128px">Corrélation entre popularité d'un film et ses caractéristiques</p>
+<img src="img/c150496132bfcc7bd87352181c796279.webp" id="103e345e" style="position:absolute; top:286.14px; left:50%; width:1792px; height:606.89px; object-fit:contain; transform:translateX(-50%)">
+<aside class="notes">Stéphania. Budget et têtes d’affiche vont de pair avec la popularité ; les notes, presque pas. Prudence : la note IMDb passe de −0,16 à +0,08 selon le seuil de votes retenu ; dire « lien quasi nul » plutôt que « la qualité ne joue pas ». Corrélation, pas causalité.</aside>
+</section>
+<section data-transition="fade" id="b4cf614a" class="cr">
+<p class="eyebrow" style="transform:translate(-70px, -49px)">1 · Un bon film, c’est un film qui marche ?</p>
+<h2 data-fit="grow" style="font-size:76px;transform:translate(-70px, -61px)">La popularité c'est quoi ?</h2>
+<p id="25cb21f2" style="position:absolute;font-family:Roboto, Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.25;width:716px;height:96px;box-sizing:border-box;top:190px;right:128px">Corrélation entre popularité d'un film et ses caractéristiques</p>
+<img src="img/c150496132bfcc7bd87352181c796279.webp" id="103e345e" style="position:absolute; top:286.14px; left:50%; width:1792px; height:606.89px; object-fit:contain; transform:translateX(-50%)">
+<div class="x-shape" id="192759f7" style="position:absolute;border-radius:24px;transform:translate(-50%, -50%);top:calc(50% + 105px);left:calc(50% - 271.67px);width:406px;height:137px;border:8px solid #a65e14;box-sizing:border-box"></div>
+<aside class="notes">Stéphania. Budget et têtes d’affiche vont de pair avec la popularité ; les notes, presque pas. Prudence : la note IMDb passe de −0,16 à +0,08 selon le seuil de votes retenu ; dire « lien quasi nul » plutôt que « la qualité ne joue pas ». Corrélation, pas causalité.</aside>
+</section>
+<section id="star-audience" class="cr">
+<p class="eyebrow">1 · Un bon film, c’est un film qui marche ?</p>
+<h2 style="font-size:79px" data-fit="grow">L'impact du casting</h2>
+<div style="display:grid;grid-template-columns:480px 300px 300px 421px;grid-template-rows:auto 190px 190px;column-gap:54px;row-gap:48px;align-items:center;margin-top:110px">
+<p style="grid-column:2;grid-row:1;font-size:30px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#5F6B7A;margin:0;text-align:center">Popularité</p>
+<p style="grid-column:3;grid-row:1;font-size:30px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:#5F6B7A;margin:0;text-align:center">Note moyenne</p>
+<p style="grid-column:1;grid-row:2;font-size:36px;font-weight:600;line-height:1.2;text-transform:uppercase;letter-spacing:0.04em;color:#1f5f8b;margin:0">Avec tête d’affiche</p>
+<div style="grid-column:2;grid-row:2;height:190px;background:#F3F5F8;border-radius:12px;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><p style="font-size:80px;font-weight:700;line-height:1;color:#1E8449;margin:0">× 24</p></div>
+<div style="grid-column:3;grid-row:2;height:190px;background:#F3F5F8;border-radius:12px;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><p style="font-size:80px;font-weight:700;line-height:1;color:#a65e14;margin:0">+6 %</p></div>
+<p style="grid-column:1;grid-row:3;font-size:36px;font-weight:600;line-height:1.2;text-transform:uppercase;letter-spacing:0.04em;color:#1f5f8b;margin:0">Avec réalisateur «&nbsp;phare&nbsp;»</p>
+<div style="grid-column:2;grid-row:3;height:190px;background:#F3F5F8;border-radius:12px;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><p style="font-size:80px;font-weight:700;line-height:1;color:#1E8449;margin:0">× 20</p></div>
+<div style="grid-column:3;grid-row:3;height:190px;background:#F3F5F8;border-radius:12px;padding:0 32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><p style="font-size:80px;font-weight:700;line-height:1;color:#a65e14;margin:0">+7 %</p></div>
+</div>
+<img src="img/b5056c3262a8d7653339071819c8181d.png" id="21559b31" style="position:absolute; top:416.71px; left:1403.7px; width:389.5px; height:422.75px">
+<aside class="notes">Mathias. Les films avec une tête d’affiche sont 24 fois plus regardés et un peu mieux notés. Mais elle n’est pas seule en cause : en comparant chaque réalisateur avec lui-même (746 réalisateurs ayant tourné au moins 2 films avec et 2 sans tête d’affiche), l’audience est multipliée par 2,6 et la note bouge à peine (+0,05, faible mais réel). Une tête d’affiche fait venir le public ; elle ne garantit pas un succès critique. Exemple Barbie : appliquer +6 % à sa note TMDB (6,9) donne environ 6,5 sans tête d’affiche, et 24 fois moins de votes ; c’est une illustration de l’écart moyen, pas une prédiction pour ce film. À réalisateur égal, l’écart de note tombe à +0,05 (environ +1 %). Réalisateur phare, même définition que la tête d’affiche appliquée au réalisateur : ses films précédents (2000-2025) cumulent au moins 20 689 votes IMDb, seuil des 10 % les plus connus. 8 787 films avec un réalisateur phare contre 79 109 sans : note IMDb moyenne 6,13 contre 5,72 (+7 %), votes médians 9 593 contre 431 (×22). Greta Gerwig en est une avant Barbie (Lady Bird, Les Filles du docteur March : 664 818 votes cumulés). Exemple Barbie : sa note IMDb (6,8) divisée par 1,07 donne environ 6,3 ; c’est une illustration de l’écart moyen, pas une prédiction. Autres pistes calculées, non affichées : films de réalisatrices, note +4 % (6,03 contre 5,78) mais 26 % de votes en moins (461 contre 626) ; premier film, note −1 % (5,73 contre 5,78) et 36 % de votes en moins (414 contre 646).</aside>
+</section>
+<section id="france-intl" class="cr">
+<h2 data-fit="grow" style="width:1094px;font-size:68px;box-sizing:border-box;transform:translate(0, -43px)">Le snobisme culturel français</h2>
+<img class="chart" src="img/3cd934966317fa2328db618b4380e5e7.png" alt="Barres horizontales : écart moyen entre la note du public français et celle du public international, par genre, en points sur 100. Fantastique −6,2, Action −6,1, Horreur −5,9, Science-fiction −5,6, Familial −5,4, Aventure −4,9, Romance −4,9, Comédie −4,3, Thriller −3,9, Crime −3,9, Guerre −3,5, Animation −3,1, Histoire −2,9, Drame −2,2, Musique −1,9, Documentaire −0,8." style="height:750px;flex:0 0 auto;transform:translate(0, -50px);box-sizing:border-box">
+<p class="source" id="e2-mucaue">34 513 films notés des deux côtés · public français = AlloCiné et SensCritique · public international = IMDb, TMDB et MovieLens</p>
+<aside class="notes">Stéphania présente le travail de Jacquinot. Dans tous les genres, les spectateurs français notent plus bas, surtout le fantastique, l’action, l’horreur et la science-fiction ; le documentaire et la musique font presque consensus. Nuance : l’écart vient surtout de SensCritique, la plus sévère de toutes les plateformes ; AlloCiné est même plutôt généreuse sur les films populaires. D’où la question suivante : est-ce le calcul de la note, ou le public ?</aside>
+</section>
+<section id="axes" class="cr">
+<p class="eyebrow">3 · Un bon film pour vous · des goûts aux profils (1/2)</p>
+<h2>De 42 variables à 8 axes</h2>
+<div style="display:flex;align-items:center;gap:28px">
+<div style="width:780px"><p class="f" data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:272px;text-align:center;box-sizing:border-box;font-size:139px;transform:translate(78px, -24px)">42</p></div>
+<div style="width:120px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px">
+<p style="font-family:'Roboto',Arial,sans-serif;font-size:36px;font-weight:700;color:#A65E14;margin:0;transform:translate(-306px, -33px)">ACP</p>
+</div>
+<div style="width:760px"><p data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:79px;min-height:179px;font-size:139px;box-sizing:border-box;flex:0 0 auto;transform:translate(-210px, 171px)">8</p><div class="axes"><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">17 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:739px;box-sizing:border-box;transform:translate(-57px, -102px)">Grand spectacle ↔ films confidentiels</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">14 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:678px;box-sizing:border-box;transform:translate(-1px, -113px)">Films encensés ↔ films mal notés</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">11 %</p><p class="on" style="font-size:33px;font-weight:700;transform:translate(-153px, -52px)">Familial, animation ↔ polar, thriller</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">5 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:654px;box-sizing:border-box;transform:translate(-57px, -55px)">Romance ↔ frisson (horreur, mystère)</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">4 %</p><p style="font-size:33px;min-width:0;width:658px;box-sizing:border-box;transform:translate(-1px, -57px)">Comédie grand public ↔ imaginaire</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;transform:translate(-153px, 126px)">Curiosité ↔ évasion romanesque</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;min-width:0;width:643px;box-sizing:border-box;transform:translate(-57px, -59px)">Films portés par une actrice ↔ polar</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;min-width:0;width:572px;box-sizing:border-box;transform:translate(-1px, -61px)">Guerre et histoire ↔ Comédies</p></div></div>
+</div>
+<p class="source" id="e2-s2z3js">102 322 spectateurs MovieLens · affinité = notes centrées sur la moyenne de chacun · ACP BigQuery ML · noms des axes : notre interprétation</p>
+<div class="x-shape" id="d8092e36" style="width:110px;height:56px;position:absolute;top:50%;transform:translate(-50%, -50%);left:calc(50% - 296.8px)"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,15 62,15 62,0 100,25 62,50 62,35 0,35" fill="#A65E14"/></svg></div>
+<div id="6d0f400d" style="position:absolute;top:658px;left:30px;width:360px;height:159px;box-sizing:border-box"><p class="f" data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:272px;text-align:center;box-sizing:border-box;font-size:38px;transform:translate(176px, -106px)">variables</p></div>
+<p data-fit="grow" id="ebcf2915" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;font-size:53px;position:absolute;width:123px;box-sizing:border-box;top:534px;left:829px">axes</p>
+<aside class="notes">Arthur. Étape 1 : la littérature a orienté le choix des catégories (décrire les goûts au-delà du genre : popularité, origine, reconnaissance critique ; centrer les notes pour qu’un spectateur sévère et un généreux aux mêmes goûts aient le même profil), mais la liste vient de nos tables. Étape 2 : l’ACP (analyse en composantes principales) cherche les grandes oppositions qui résument le mieux ces 42 goûts. Les axes sortent du calcul ; leurs noms sont notre interprétation. Les 3 premiers font 42 % de l’information et sont nets ; à partir du 5e, ce sont des mélanges peu lisibles. Après coup, ils rejoignent la recherche (grand public contre films pointus, public contre critique). Seuils : popularité confidentiel &lt; 195 916 votes IMDb, très populaire &gt; 567 200 ; budget petit &lt; 28 M$, gros &gt; 80 M$ ; durée courte &lt; 104 min, longue &gt; 122 min ; acclamé ≥ 7,5, mal noté &lt; 6.</aside>
+</section>
+<section data-transition="fade" id="a353e631" class="cr">
+<p class="eyebrow">3 · Un bon film pour vous · des goûts aux profils (1/2)</p>
+<h2>De 42 variables à 8 axes</h2>
+<div style="display:flex;align-items:center;gap:28px">
+<div style="width:780px"><p class="f" data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:272px;text-align:center;box-sizing:border-box;font-size:139px;transform:translate(78px, -24px)">42</p></div>
+<div style="width:120px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px">
+<p style="font-family:'Roboto',Arial,sans-serif;font-size:36px;font-weight:700;color:#A65E14;margin:0;transform:translate(-306px, -33px)">ACP</p>
+</div>
+<div style="width:760px"><p data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:79px;min-height:179px;font-size:139px;box-sizing:border-box;flex:0 0 auto;transform:translate(-210px, 171px)">8</p><div class="axes"><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">17 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:739px;box-sizing:border-box;transform:translate(-57px, -102px)">Grand spectacle ↔ films confidentiels</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">14 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:678px;box-sizing:border-box;transform:translate(-1px, -113px)">Films encensés ↔ films mal notés</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">11 %</p><p class="on" style="font-size:33px;font-weight:700;transform:translate(-153px, -52px)">Familial, animation ↔ polar, thriller</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">5 %</p><p class="on" style="font-size:33px;font-weight:700;min-width:0;width:654px;box-sizing:border-box;transform:translate(-57px, -55px)">Romance ↔ frisson (horreur, mystère)</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">4 %</p><p style="font-size:33px;min-width:0;width:658px;box-sizing:border-box;transform:translate(-1px, -57px)">Comédie grand public ↔ imaginaire</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;transform:translate(-153px, 126px)">Curiosité ↔ évasion romanesque</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;min-width:0;width:643px;box-sizing:border-box;transform:translate(-57px, -59px)">Films portés par une actrice ↔ polar</p><p class="pc" style="transform:translate(629px, -248px);color:#ffffff">3 %</p><p style="font-size:33px;min-width:0;width:572px;box-sizing:border-box;transform:translate(-1px, -61px)">Guerre et histoire ↔ Comédies</p></div></div>
+</div>
+<p class="source" id="e2-17pmrtu">102 322 spectateurs MovieLens · affinité = notes centrées sur la moyenne de chacun · ACP BigQuery ML · noms des axes : notre interprétation</p>
+<div class="x-shape" id="d8092e36" style="width:110px;height:56px;position:absolute;top:50%;transform:translate(-50%, -50%);left:calc(50% - 296.8px)"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,15 62,15 62,0 100,25 62,50 62,35 0,35" fill="#A65E14"/></svg></div>
+<div id="6d0f400d" style="position:absolute;top:658px;left:30px;width:360px;height:159px;box-sizing:border-box"><p class="f" data-fit="grow" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;width:272px;text-align:center;box-sizing:border-box;font-size:38px;transform:translate(176px, -106px)">variables</p></div>
+<p data-fit="grow" id="ebcf2915" style="font-weight:700;margin:0 0 14px;color:#1F5F8B;font-size:53px;position:absolute;width:123px;box-sizing:border-box;top:534px;left:829px">axes</p>
+<div class="x-shape" id="29bce7fd" style="position:absolute;border-radius:24px;transform:translate(-50%, -50%);top:calc(50% - 119.5px);left:calc(50% + 368.67px);width:661px;height:196px;border:5px solid #a61414;box-sizing:border-box"></div>
+<aside class="notes">Arthur. Étape 1 : la littérature a orienté le choix des catégories (décrire les goûts au-delà du genre : popularité, origine, reconnaissance critique ; centrer les notes pour qu’un spectateur sévère et un généreux aux mêmes goûts aient le même profil), mais la liste vient de nos tables. Étape 2 : l’ACP (analyse en composantes principales) cherche les grandes oppositions qui résument le mieux ces 42 goûts. Les axes sortent du calcul ; leurs noms sont notre interprétation. Les 3 premiers font 42 % de l’information et sont nets ; à partir du 5e, ce sont des mélanges peu lisibles. Après coup, ils rejoignent la recherche (grand public contre films pointus, public contre critique). Seuils : popularité confidentiel &lt; 195 916 votes IMDb, très populaire &gt; 567 200 ; budget petit &lt; 28 M$, gros &gt; 80 M$ ; durée courte &lt; 104 min, longue &gt; 122 min ; acclamé ≥ 7,5, mal noté &lt; 6.</aside>
+</section>
+<section id="profils" data-flat style="display:block; padding:96px 128px 128px; background:#ffffff">
+  <p style="flex:0 0 auto; margin:0 0 12px 0; font-family:Roboto, Arial, sans-serif; font-size:24px; font-weight:600; line-height:1.2; letter-spacing:1px; text-transform:uppercase; color:#a65e14">3 · Un bon film pour vous · des goûts aux profils (2/2)</p>
+  <h2 style="flex:0 0 auto; margin:0 0 40px 0; font-family:Roboto, Arial, sans-serif; font-size:56px; font-weight:600; line-height:1.1; color:#14213d">Des 8 axes à 5 profils stables</h2>
+  <div id="e3-fnx71g" style="position:absolute; top:402px; left:1250px; width:542px; display:block">
+    <p data-fit="grow" style="flex:0 0 auto; margin:0 0 16px 0; font-family:Roboto, Arial, sans-serif; font-size:40px; line-height:1.3; color:#14213d"><span style="color:#e69f00">●</span> <b>Divertissement léger</b> · 43 %</p>
+    <p data-fit="grow" style="flex:0 0 auto; margin:0 0 16px 0; font-family:Roboto, Arial, sans-serif; font-size:40px; line-height:1.3; color:#14213d"><span style="color:#0072b2">●</span> <b>Grand spectacle</b> · 21 %</p>
+    <p data-fit="grow" style="width:630px; flex:0 0 auto; margin:0 0 16px 0; font-family:Roboto, Arial, sans-serif; font-size:40px; line-height:1.3; color:#14213d"><span style="color:#009e73">●</span> <b>Cinéphiles du consensus</b> · 15 %</p>
+    <p data-fit="grow" style="flex:0 0 auto; margin:0 0 16px 0; font-family:Roboto, Arial, sans-serif; font-size:40px; line-height:1.3; color:#14213d"><span style="color:#d55e00">●</span> <b>Art et essai</b> · 12 %</p>
+    <p data-fit="grow" style="flex:0 0 auto; margin:0 0 16px 0; font-family:Roboto, Arial, sans-serif; font-size:40px; line-height:1.3; color:#14213d"><span style="color:#56b4e9">●</span> <b>Polars et thrillers</b> · 9 %</p>
+  </div>
+  <p id="e4-fnx71g" style="position:absolute; bottom:48px; left:128px; width:1200px; font-family:Roboto, Arial, sans-serif; font-size:24px; line-height:1.2; color:#5f6b7a">Échantillon de 110 spectateurs par profil · 3 premiers axes de l’ACP · le calcul des profils utilise les 8 axes</p>
+  <p id="1f8df99a" style="position:absolute; top:218px; left:128px; width:542px; font-family:Roboto, Arial, sans-serif; font-size:24px; line-height:1.35; color:#5f6b7a">On répartit les votants selon ces 8 axes</p>
+  <p id="fcdd574d" style="position:absolute; top:295.78px; left:427px; width:143.89px; height:59.11px; font-family:Roboto, Arial, sans-serif; font-size:40px; font-weight:700; line-height:1.2; color:#1f5f8b">8 axes</p>
+  <p id="9d13ab81" style="position:absolute; top:358.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#1f5f8b">1</p>
+  <p id="48080bb4" style="position:absolute; top:354.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#1f5f8b">Grand spectacle ↔ films confidentiels</p>
+  <p id="e326581b" style="position:absolute; top:421.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#1f5f8b">2</p>
+  <p id="f854b917" style="position:absolute; top:417.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#1f5f8b">Films encensés ↔ films mal notés</p>
+  <p id="52d6100f" style="position:absolute; top:484.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#1f5f8b">3</p>
+  <p id="fbd56d72" style="position:absolute; top:480.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#1f5f8b">Familial, animation ↔ polar, thriller</p>
+  <p id="424c29c7" style="position:absolute; top:548.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#1f5f8b">4</p>
+  <p id="d27c5aa8" style="position:absolute; top:544.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#1f5f8b">Romance ↔ frisson (horreur, mystère)</p>
+  <p id="280e5bf2" style="position:absolute; top:611.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#14213d">5</p>
+  <p id="83e23a95" style="position:absolute; top:607.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#14213d">Comédie grand public ↔ imaginaire</p>
+  <p id="a295f7ed" style="position:absolute; top:674.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#14213d">6</p>
+  <p id="a5d258c2" style="position:absolute; top:670.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#14213d">Curiosité ↔ évasion romanesque</p>
+  <p id="0acb80f0" style="position:absolute; top:737.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#14213d">7</p>
+  <p id="76803d36" style="position:absolute; top:733.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#14213d">Films portés par une actrice ↔ polar</p>
+  <p id="2bb06bf9" style="position:absolute; top:801.89px; left:174px; width:44px; font-family:Roboto, Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.25; color:#14213d">8</p>
+  <p id="f21116ce" style="position:absolute; top:797.89px; left:238px; width:600px; font-family:Roboto, Arial, sans-serif; font-size:33px; line-height:1.25; color:#14213d">Guerre et histoire</p>
+  <p id="2aa60a16" style="position:absolute; top:295.78px; left:1469px; width:161.67px; height:63.11px; font-family:Roboto, Arial, sans-serif; font-size:40px; font-weight:700; line-height:1.2; color:#1f5f8b">5 profils</p>
+  <div class="x-shape" id="a827c2a9" style="position:absolute; top:50%; left:calc(50% + 96.11px); width:178.89px; height:103.87px;  transform:translate(-50%, -50%)"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,15 62,15 62,0 100,25 62,50 62,35 0,35" fill="#a65e14"/></svg></div>
+  <p id="1b65922d" style="position:absolute; top:396.14px; left:957px; width:199.16px; height:84.75px; font-family:Roboto, Arial, sans-serif; font-size:40px; font-weight:700; line-height:1.2; color:#a65e14">Clustering</p>
+  <div class="x-shape" id="8fb10203" style="position:absolute; top:calc(50% - 101.5px); left:128px; width:741.11px; height:196px; border:8px solid #1f5f8b; border-radius:24px; transform:translateY(-50%)"></div>
+  <aside class="notes">Arthur. Le nuage tourne tout seul. Les goûts forment un continuum : un premier k-means à 6 groupes était instable (52 à 69 % des membres retrouvés d’un essai à l’autre). Image pour l’oral : 15 personnes trient chacune une moitié différente d’une pile de photos ; les catégories que presque tout le monde crée sont réelles. Résultat : 5 profils, retrouvés dans 15, 15, 13, 14 et 11 essais sur 15. Les groupes se chevauchent sur cette vue parce qu’une partie de ce qui les sépare est sur les axes 4 à 8.</aside>
+</section>
+<section id="42517a2e" data-flat style="background:#ffffff">
+  <div id="nuage3d" data-prevent-swipe style="position:absolute; top:166.85px; left:420px; width:1151.11px; height:823.33px"></div>
+  <p id="c98129d6" style="position:absolute; top:96px; left:128px; width:1664px; font-family:Roboto, Arial, sans-serif; font-size:24px; font-weight:600; line-height:1.2; letter-spacing:1px; text-transform:uppercase; color:#a65e14">3 · Un bon film pour vous · des goûts aux profils (1/2)</p>
+  <h2 id="7b73d204" style="position:absolute; top:137px; left:128px; width:1664px; font-family:Roboto, Arial, sans-serif; font-size:56px; font-weight:600; line-height:1.1; color:#14213d">On place les spectateurs selon ces 3 axes<br></h2>
+</section>
+<section id="moteur-v1" class="cr">
+<p class="eyebrow">3 · Le moteur, étape 1/3</p>
+<h2 style="font-size:86px" data-fit="grow">3 curseurs pour trouver son profil</h2>
+<p id="80f72d77" style="box-sizing:border-box;position:absolute;width:373px;font-family:Roboto, Arial, sans-serif;font-size:56px;font-weight:600;font-style:normal;line-height:1.1;letter-spacing:0;text-transform:none;color:#e0913c;top:879px;left:50%;transform:translateX(-50%)">Et les plateformes ?</p>
+<div id="moteur" data-prevent-swipe>
+<div class="m-left">
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Intimiste ou blockbusters"><div class="m-b"><span>Intimiste</span><span>Blockbusters</span></div></div>
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Films légers ou films encensés"><div class="m-b"><span>Films légers</span><span>Films encensés</span></div></div>
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Polars ou familial"><div class="m-b"><span>Polars</span><span>Familial</span></div></div>
+</div>
+<div class="m-right"><div class="m-nom"></div><div class="m-cert"></div><div class="m-bars"></div></div>
+</div>
+<aside class="notes">Arthur. Démo : les curseurs passent par 5 réglages, un par profil (grand spectacle, cinéphiles, art et essai, polars, divertissement). Les barres indiquent la proximité avec chaque profil. Ajouter des curseurs ne vaut pas le coup : avec 4 axes, 98,3 % ; avec 5, 99,1 %. Pour des profils plus fins, il faudrait plus de profils, et les découpages en 6 à 8 groupes étaient instables. Version en ligne, où l’on peut bouger les curseurs soi-même : arthurchup.github.io/recommandations.</aside>
+</section>
+<section id="moteur-v2" class="cr">
+<p class="eyebrow">3 · Le moteur, étape 2/3</p>
+<h2>Une profil → Un site de notes</h2>
+<img src="img/f3f048082d2c937fb17f8b06208df7dd.webp" id="f3fb247a" class="fragment" data-fragment-index="0" style="position:absolute;top:199.83px;height:119.62px;background:#ffffff;object-fit:contain;left:632px;width:196px;box-sizing:border-box">
+<img src="img/a7b36ef3f7ffc8741a8fc6f94e63fd3a.webp" id="b6af75a4" class="fragment" data-fragment-index="0" style="position:absolute; top:202.82px; left:828.56px; width:218.45px; height:116.62px; background:#ffffff; object-fit:contain">
+<img src="img/a45e85c7a828b9c4db1d3dbebfc83aa6.webp" id="ec600798" class="fragment" data-fragment-index="0" style="position:absolute; top:245.33px; left:1069px; width:154.44px; height:74.12px; object-fit:contain">
+<img src="img/aca2034008655b3c6018071a2d77d81d.webp" id="e7c67f1f" class="fragment" data-fragment-index="0" style="position:absolute; top:267.26px; left:1247.56px; width:213.44px; height:52.18px; background:#ffffff; object-fit:contain">
+<aside class="notes">Arthur. On reprend les profils de publics par site et on les confronte aux 5 profils MovieLens. Oui, on peut les relier : SensCritique pour l’art et essai, Letterboxd (ou SensCritique) pour les cinéphiles, IMDb (ou AlloCiné) pour les polars, TMDB (ou AlloCiné) pour le grand spectacle ; pour le divertissement léger, aucun site ne se détache vraiment. Les notes sont standardisées pour neutraliser la sévérité de chaque site. MovieLens est exclu de la comparaison (les profils en viennent). Tableau complet : profil × site, intervalles de confiance par bootstrap (claude/moteur_explications.md).</aside>
+<div class="mx">
+<p style="position:absolute;left:6.7px;top:318.4px;width:600px;height:128.8px;display:flex;align-items:center;justify-content:flex-end;font-size:34px;color:#14213D;margin:0">Art et essai</p>
+<div style="position:absolute;left:626.7px;top:318.4px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:834.3px;top:318.4px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1042.0px;top:318.4px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1249.7px;top:318.4px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:6.7px;top:447.2px;width:600px;height:128.8px;display:flex;align-items:center;justify-content:flex-end;font-size:34px;color:#14213D;margin:0">Cinéphiles du consensus</p>
+<div style="position:absolute;left:626.7px;top:447.2px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:834.3px;top:447.2px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1042.0px;top:447.2px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1249.7px;top:447.2px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:6.7px;top:576.0px;width:600px;height:128.8px;display:flex;align-items:center;justify-content:flex-end;font-size:34px;color:#14213D;margin:0">Polars et thrillers</p>
+<div style="position:absolute;left:626.7px;top:576.0px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:834.3px;top:576.0px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1042.0px;top:576.0px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1249.7px;top:576.0px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:6.7px;top:704.9px;width:600px;height:128.8px;display:flex;align-items:center;justify-content:flex-end;font-size:34px;color:#14213D;margin:0">Divertissement léger</p>
+<div style="position:absolute;left:626.7px;top:704.9px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:834.3px;top:704.9px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1042.0px;top:704.9px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1249.7px;top:704.9px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:6.7px;top:833.7px;width:600px;height:128.8px;display:flex;align-items:center;justify-content:flex-end;font-size:34px;color:#14213D;margin:0">Grand spectacle</p>
+<div style="position:absolute;left:626.7px;top:833.7px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:834.3px;top:833.7px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1042.0px;top:833.7px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1249.7px;top:833.7px;width:207.7px;height:128.8px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:626.7px;top:318.4px;width:207.7px;height:128.8px;background:#053061;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:40px;color:#ffffff;margin:0">+0,65</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:834.3px;top:318.4px;width:207.7px;height:128.8px;background:#4090c1;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,40</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1042.0px;top:318.4px;width:207.7px;height:128.8px;background:#d05548;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#ffffff;margin:0">−0,41</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1249.7px;top:318.4px;width:207.7px;height:128.8px;background:#d6604d;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">−0,39</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:626.7px;top:447.2px;width:207.7px;height:128.8px;background:#86bdda;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,28</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:834.3px;top:447.2px;width:207.7px;height:128.8px;background:#74b2d4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:40px;color:#14213D;margin:0">+0,31</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1042.0px;top:447.2px;width:207.7px;height:128.8px;background:#dae9f2;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,10</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1249.7px;top:447.2px;width:207.7px;height:128.8px;background:#c84440;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#ffffff;margin:0">−0,44</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:626.7px;top:576.0px;width:207.7px;height:128.8px;background:#f8bea2;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">−0,20</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:834.3px;top:576.0px;width:207.7px;height:128.8px;background:#f6b192;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">−0,23</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1042.0px;top:576.0px;width:207.7px;height:128.8px;background:#a5cfe4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:40px;color:#14213D;margin:0">+0,22</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1249.7px;top:576.0px;width:207.7px;height:128.8px;background:#b4d6e8;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,19</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:626.7px;top:704.9px;width:207.7px;height:128.8px;background:#f9c2a7;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">−0,19</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:834.3px;top:704.9px;width:207.7px;height:128.8px;background:#e0ecf3;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,08</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1042.0px;top:704.9px;width:207.7px;height:128.8px;background:#fbcfb7;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">−0,16</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1249.7px;top:704.9px;width:207.7px;height:128.8px;background:#ddebf2;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,09</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:626.7px;top:833.7px;width:207.7px;height:128.8px;background:#6d0220;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#ffffff;margin:0">−0,64</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:834.3px;top:833.7px;width:207.7px;height:128.8px;background:#cb4a43;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#ffffff;margin:0">−0,43</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1042.0px;top:833.7px;width:207.7px;height:128.8px;background:#80b9d8;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:40px;color:#14213D;margin:0">+0,29</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1249.7px;top:833.7px;width:207.7px;height:128.8px;background:#337eb8;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:40px;color:#ffffff;margin:0">+0,45</p></div>
+</div>
+</section>
+<section id="36bea390" class="cr">
+<p class="eyebrow">3 · Le moteur, étape 2/3</p>
+<h2>Une profil → Une plateforme de streaming</h2>
+<p class="source" id="e4-1vp32q0">Corrélation sur 876 films notés sur les 5 sites : ce que le profil aime plus que les autres profils, contre ce que le site note plus haut que les autres sites</p>
+<img src="img/4388bb66c23616c7c0d6047f131d1c04.webp" id="c06aa9a4" class="fragment" data-fragment-index="0" style="position:absolute; top:231.82px; left:calc(50% + 15.3px); width:133.3px; height:81.72px; object-fit:contain; transform:translateX(-50%)">
+<img src="img/e7c97d5ff97d65ea094cc9ce7e3761dd.webp" id="5d36e899" class="fragment" data-fragment-index="0" style="position:absolute; top:225.53px; left:1124px; width:113.33px; height:94.3px; background:#ffffff; object-fit:contain">
+<img src="img/00bc5a6187210978791ff476f060b112.webp" id="adb056ae" class="fragment" data-fragment-index="0" style="position:absolute; top:203.05px; left:1297.89px; width:175.56px; height:126.68px">
+<img src="img/8828f8ab599f078bed7f5498e0fc44ab.webp" id="ff2ca3a1" class="fragment" data-fragment-index="0" style="position:absolute; top:203.05px; right:200.2px; width:257.78px; height:126.68px; object-fit:contain">
+<img src="img/864becc8d0ed2306dffe70944e47d5ce.png" id="46ced1fc" class="fragment" data-fragment-index="0" style="position:absolute; top:240.44px; left:645.02px; width:251.11px; height:51.89px; object-fit:contain">
+<aside class="notes">Arthur. On reprend les profils de publics par site et on les confronte aux 5 profils MovieLens. Oui, on peut les relier : SensCritique pour l’art et essai, Letterboxd (ou SensCritique) pour les cinéphiles, IMDb (ou AlloCiné) pour les polars, TMDB (ou AlloCiné) pour le grand spectacle ; pour le divertissement léger, aucun site ne se détache vraiment. Les notes sont standardisées pour neutraliser la sévérité de chaque site. MovieLens est exclu de la comparaison (les profils en viennent). Tableau complet : profil × site, intervalles de confiance par bootstrap (claude/moteur_explications.md).</aside>
+<div class="mx">
+<p style="position:absolute;left:48.1px;top:334.0px;width:600px;height:113.2px;display:flex;align-items:center;justify-content:flex-end;font-size:37px;color:#14213D;margin:0">Art et essai</p>
+<div style="position:absolute;left:668.1px;top:334.0px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:873.3px;top:334.0px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1078.5px;top:334.0px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1283.7px;top:334.0px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1488.8px;top:334.0px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:48.1px;top:447.2px;width:600px;height:113.2px;display:flex;align-items:center;justify-content:flex-end;font-size:37px;color:#14213D;margin:0">Cinéphiles du consensus</p>
+<div style="position:absolute;left:668.1px;top:447.2px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:873.3px;top:447.2px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1078.5px;top:447.2px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1283.7px;top:447.2px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1488.8px;top:447.2px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:48.1px;top:560.4px;width:600px;height:113.2px;display:flex;align-items:center;justify-content:flex-end;font-size:37px;color:#14213D;margin:0">Polars et thrillers</p>
+<div style="position:absolute;left:668.1px;top:560.4px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:873.3px;top:560.4px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1078.5px;top:560.4px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1283.7px;top:560.4px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1488.8px;top:560.4px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:48.1px;top:673.6px;width:600px;height:113.2px;display:flex;align-items:center;justify-content:flex-end;font-size:37px;color:#14213D;margin:0">Divertissement léger</p>
+<div style="position:absolute;left:668.1px;top:673.6px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:873.3px;top:673.6px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1078.5px;top:673.6px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1283.7px;top:673.6px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1488.8px;top:673.6px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<p style="position:absolute;left:48.1px;top:786.9px;width:600px;height:113.2px;display:flex;align-items:center;justify-content:flex-end;font-size:37px;color:#14213D;margin:0">Grand spectacle</p>
+<div style="position:absolute;left:668.1px;top:786.9px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:873.3px;top:786.9px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1078.5px;top:786.9px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1283.7px;top:786.9px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div style="position:absolute;left:1488.8px;top:786.9px;width:205.2px;height:113.2px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:668.1px;top:334.0px;width:205.2px;height:113.2px;background:#1d5fa2;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:44px;color:#ffffff;margin:0">+0,24</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:873.3px;top:334.0px;width:205.2px;height:113.2px;background:#ed9475;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,13</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1078.5px;top:334.0px;width:205.2px;height:113.2px;background:#f6b495;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,10</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1283.7px;top:334.0px;width:205.2px;height:113.2px;background:#e8886c;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,14</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1488.8px;top:334.0px;width:205.2px;height:113.2px;background:#d86551;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,17</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:668.1px;top:447.2px;width:205.2px;height:113.2px;background:#1d5fa2;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:44px;color:#ffffff;margin:0">+0,24</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:873.3px;top:447.2px;width:205.2px;height:113.2px;background:#b9d9e9;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,08</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1078.5px;top:447.2px;width:205.2px;height:113.2px;background:#f7f7f7;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">0,00</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1283.7px;top:447.2px;width:205.2px;height:113.2px;background:#ddebf2;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,04</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1488.8px;top:447.2px;width:205.2px;height:113.2px;background:#cfe4ef;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,06</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:668.1px;top:560.4px;width:205.2px;height:113.2px;background:#f5ab89;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,11</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:873.3px;top:560.4px;width:205.2px;height:113.2px;background:#aed3e6;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:44px;color:#14213D;margin:0">+0,09</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1078.5px;top:560.4px;width:205.2px;height:113.2px;background:#ddebf2;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,04</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1283.7px;top:560.4px;width:205.2px;height:113.2px;background:#c4deec;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,07</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1488.8px;top:560.4px;width:205.2px;height:113.2px;background:#fae9de;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,03</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:668.1px;top:673.6px;width:205.2px;height:113.2px;background:#f8bda1;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,09</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:873.3px;top:673.6px;width:205.2px;height:113.2px;background:#fdd9c5;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,06</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1078.5px;top:673.6px;width:205.2px;height:113.2px;background:#f8f2ef;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,01</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1283.7px;top:673.6px;width:205.2px;height:113.2px;background:#fae9de;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">−0,03</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1488.8px;top:673.6px;width:205.2px;height:113.2px;background:#f0f4f6;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,01</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:668.1px;top:786.9px;width:205.2px;height:113.2px;background:#67001f;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#ffffff;margin:0">−0,29</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:873.3px;top:786.9px;width:205.2px;height:113.2px;background:#eaf1f5;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,02</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1078.5px;top:786.9px;width:205.2px;height:113.2px;background:#cfe4ef;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,06</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1283.7px;top:786.9px;width:205.2px;height:113.2px;background:#cfe4ef;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:44px;color:#14213D;margin:0">+0,06</p></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:1488.8px;top:786.9px;width:205.2px;height:113.2px;background:#7fb9d7;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 7px #14213D"><p style="font-size:44px;color:#14213D;margin:0">+0,13</p></div>
+</div>
+</section>
+<section id="moteur-v3" class="cr">
+<p class="eyebrow">3 · Le moteur, étape 3/3</p>
+<h2>Un profil → des films recommandés</h2>
+<iframe class="embed" id="e3-1vz2oez" title="Moteur de recommandation" src="moteur/index.html#diapo" style="position:absolute;bottom:160px;left:384px;width:1147px;height:688px;box-sizing:border-box"></iframe>
+<p class="source" id="e4-1vz2oez">Catalogues des abonnements en France au 7 décembre 2026 (JustWatch, via TMDB) · démo : arthurchup.github.io/recommandations</p>
+<aside class="notes">Arthur. Le poids de la qualité dépend du curseur « exigence » : plus fort côté films encensés, plus faible côté films légers. Le curseur horreur ↔ romance donne un petit bonus aux films du genre choisi. Test sur les notes MovieLens : la qualité vue par les plateformes fait l’essentiel, la position sur les curseurs ajoute environ 10 % (+0,37 contre +0,33). Streaming : la page donne aussi « où trouver le plus de films recommandés », mais ce décompte favorise HBO Max, dont on voit une plus grande part du catalogue. Dans la démo, les films affichés sont ceux de la page en ligne pour ces 5 réglages.</aside>
+</section>
+<section id="conclusion" class="dark" style="background:#ffffff">
+<p class="eyebrow" style="transform:translate(0, -48px)">Conclusion</p>
+<h2 style="color:#14213d;font-size:120px;font-style:normal;line-height:1.05;letter-spacing:0;text-transform:none;transform:translate(0, -48px)">Un bon film, c'est un film qui vous plait !</h2>
+<p class="source">This product uses the TMDB API but is not endorsed or certified by TMDB. Information courtesy of IMDb (https://www.imdb.com). Used with permission. MovieLens (GroupLens), usage non commercial. Disponibilités : JustWatch.</p>
+<img src="img/4d33168fd3486679365a3498f148cb38.png" id="f1333dfb" style="position:absolute;width:490px;height:444.44px;top:calc(50% - 22.22px);left:50%;transform:translate(-50%, -50%)">
+<p id="9a61eebe" style="box-sizing:border-box; position:absolute; top:762.22px; left:50%; width:490.72px; font-family:Roboto, Arial, sans-serif; font-size:60px; font-weight:700; line-height:1.3; text-align:center; transform:translateX(-50%)">N'hésitez pas à tester notre outil !</p>
+<aside class="notes">Conclusion commune. Revenir à Barbie : rentable et populaire, mal notée par le public français ; bon film ou pas dépend du critère et de celui qui regarde. [Ajouter éventuellement une slide limites et suites : biais de survie sur la rentabilité, public MovieLens anglophone, notes de spectateurs et non de critiques.]</aside>
+</section>
+</div></div>
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/reveal/plugin/notes/notes.js"></script>
+<script src="lib/plotly/plotly.min.js"></script>
+<script>
+Reveal.initialize({
+  width:1920, height:1080, margin:0, minScale:0.1, maxScale:3,
+  center:false, hash:true, controls:false, progress:true, slideNumber:false,
+  transition:'slide', transitionSpeed:'default', backgroundTransition:'none',
+  autoAnimateDuration:0.8,
+  plugins:[RevealNotes]
+});
+</script>
+<script src="js/fit.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/nuage3d.js"></script>
+<script src="js/cadre-nav.js"></script>
+</body>
+</html>

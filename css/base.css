@@ -1,0 +1,3 @@
+/* Valeurs par défaut du format Claude Slides, chargées avant deck.css (priorité minimale) */
+:where(.reveal) p,:where(.reveal) h1,:where(.reveal) h2,:where(.reveal) h3{margin:0}
+:where(.reveal) img{object-fit:cover}

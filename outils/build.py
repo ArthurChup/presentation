@@ -1,0 +1,166 @@
+import json, re, os, glob, shutil, html
+# Régénère index.html à partir de l'export du deck Claude Slides (outils/src) et
+# recopie la page du moteur (dépôt recommandations) dans moteur/index.html.
+# Usage : python3 outils/build.py   (variables facultatives : IMGDIR, RECO)
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC=ROOT+'/outils/src'; OUT=ROOT
+IMGDIR=os.environ.get('IMGDIR','')  # images du deck absentes de img/ (nouvelles images)
+RECO=os.environ.get('RECO',os.path.join(os.path.dirname(ROOT),'recommandations','index.html'))
+imgs={os.path.splitext(os.path.basename(f))[0]:f for f in glob.glob(OUT+'/img/*')}
+if IMGDIR: imgs.update({os.path.splitext(os.path.basename(f))[0]:f for f in glob.glob(IMGDIR+'/*')})
+deck=json.load(open(SRC+'/deck.json',encoding='utf-8'))
+used=set()
+def blob(m):
+    i=m.group(1); f=imgs[i]; used.add(f); return 'img/'+os.path.basename(f)
+
+def arrow_svg(color):
+    return ('<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polygon points="0,15 62,15 62,0 100,25 62,50 62,35 0,35" fill="{color}"/></svg>')
+
+def convert_shapes(s):
+    def rep(m):
+        attrs=m.group(1); kind=re.search(r'kind="([^"]+)"',attrs).group(1)
+        style=re.search(r'style="([^"]*)"',attrs); style=style.group(1) if style else ''
+        idm=re.search(r'id="([^"]+)"',attrs); idt=f' id="{idm.group(1)}"' if idm else ''
+        if kind=='arrow-right':
+            col=re.search(r'background:\s*([^;]+)',style).group(1).strip()
+            st=re.sub(r'background:\s*[^;]+;?','',style)
+            return f'<div class="x-shape"{idt} style="{st}">{arrow_svg(col)}</div>'
+        return f'<div class="x-shape"{idt} style="{style}"></div>'
+    return re.sub(r'<x-shape([^>]*)></x-shape>',rep,s)
+
+def convert_connectors(s):
+    lines=[]
+    def rep(m):
+        a=m.group(1)
+        g=lambda k: float(re.search(k+r'="([^"]+)"',a).group(1))
+        col=re.search(r'color:\s*([^;"]+)',a).group(1).strip(); w=re.search(r'border-width:\s*([\d.]+)px',a); w=float(w.group(1)) if w else 4
+        lines.append((g('x1'),g('y1'),g('x2'),g('y2'),col,w)); return ''
+    s=re.sub(r'<x-connector([^>]*)></x-connector>',rep,s)
+    if lines:
+        col=lines[0][4]
+        svg=('<svg class="connectors" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" '
+             f'markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{col}"/></marker></defs>'+
+             ''.join(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{w}" marker-end="url(#fl)"/>' for x1,y1,x2,y2,c,w in lines)+'</svg>')
+        s=s.replace('</section>',svg+'\n</section>')
+    return s
+
+FONTFACE=open(OUT+'/css/fonts.css',encoding='utf-8').read().replace('../fonts/','fonts/')
+def embed_to_iframe(s):
+    def rep(m):
+        attrs, body = m.group(1), m.group(2)
+        style=re.search(r'style="([^"]*)"',attrs).group(1)
+        body=body.replace('<style>','<style>'+FONTFACE,1)
+        return f'<iframe class="embed" title="Démonstration du moteur de recommandation" style="{style}" srcdoc="{html.escape(body,quote=True)}"></iframe>'
+    return re.sub(r'<x-embed([^>]*)>(.*?)</x-embed>',rep,s,flags=re.S)
+
+# --- matrices HTML (slides 15 et 16) ---
+STOPS=['#67001f','#b2182b','#d6604d','#f4a582','#fddbc7','#f7f7f7','#d1e5f0','#92c5de','#4393c3','#2166ac','#053061']
+def hx(c): return tuple(int(c[i:i+2],16) for i in (1,3,5))
+def rdbu(t):  # t in [-1,1]
+    x=(t+1)/2*(len(STOPS)-1); i=min(int(x),len(STOPS)-2); f=x-i
+    a,b=hx(STOPS[i]),hx(STOPS[i+1]); return '#%02x%02x%02x'%tuple(round(a[k]+(b[k]-a[k])*f) for k in range(3))
+def fr(v): return ('+' if v>0 else ('−' if v<0 else ''))+f'{abs(v):.2f}'.replace('.',',')
+ROWS=['Art et essai','Cinéphiles du consensus','Polars et thrillers','Divertissement léger','Grand spectacle']
+def matrix(vals, best, x0, y0, cw, rh, fs_lab, fs_val, vmax):
+    out=['<div class="mx">']
+    for r,name in enumerate(ROWS):
+        y=y0+r*rh
+        out.append(f'<p style="position:absolute;left:{x0-620:.1f}px;top:{y:.1f}px;width:600px;height:{rh:.1f}px;display:flex;align-items:center;justify-content:flex-end;font-size:{fs_lab}px;color:#14213D;margin:0">{name}</p>')
+        for c,v in enumerate(vals[r]):
+            x=x0+c*cw
+            out.append(f'<div style="position:absolute;left:{x:.1f}px;top:{y:.1f}px;width:{cw:.1f}px;height:{rh:.1f}px;background:#F3F5F8;box-shadow:inset 0 0 0 2px #fff"></div>')
+    for r in range(len(ROWS)):
+        for c,v in enumerate(vals[r]):
+            x=x0+c*cw; y=y0+r*rh; t=max(-1,min(1,v/vmax)); txt='#ffffff' if abs(t)>0.62 else '#14213D'
+            hi=';box-shadow:inset 0 0 0 7px #14213D' if (r,c) in best else ''
+            out.append(f'<div class="fragment" data-fragment-index="1" style="position:absolute;left:{x:.1f}px;top:{y:.1f}px;width:{cw:.1f}px;height:{rh:.1f}px;background:{rdbu(t)};display:flex;align-items:center;justify-content:center;box-sizing:border-box{hi}"><p style="font-size:{fs_val}px;color:{txt};margin:0">{fr(v)}</p></div>')
+    out.append('</div>'); return '\n'.join(out)
+SITES=[[.65,.40,-.41,-.39],[.28,.31,.10,-.44],[-.20,-.23,.22,.19],[-.19,.08,-.16,.09],[-.64,-.43,.29,.45]]
+STREAM=[[.24,-.13,-.10,-.14,-.17],[.24,.08,0,.04,.06],[-.11,.09,.04,.07,-.03],[-.09,-.06,-.01,-.03,.01],[-.29,.02,.06,.06,.13]]
+
+MOTEUR='''<div id="moteur" data-prevent-swipe>
+<div class="m-left">
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Intimiste ou blockbusters"><div class="m-b"><span>Intimiste</span><span>Blockbusters</span></div></div>
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Films légers ou films encensés"><div class="m-b"><span>Films légers</span><span>Films encensés</span></div></div>
+<div class="m-s"><input type="range" min="-100" max="100" step="1" value="0" aria-label="Polars ou familial"><div class="m-b"><span>Polars</span><span>Familial</span></div></div>
+</div>
+<div class="m-right"><div class="m-nom"></div><div class="m-cert"></div><div class="m-bars"></div></div>
+</div>'''
+
+FADE={'pop-moyens','b4cf614a','a353e631'}
+sections=[]
+for i,sid in enumerate(deck['order'],1):
+    s=open(f'{SRC}/slides/{sid}.html',encoding='utf-8').read().strip()
+    s=re.sub(r'/_blob/([0-9a-f]{32})',blob,s)
+    s=s.replace('<aside>','<aside class="notes">')
+    s=convert_shapes(s); s=convert_connectors(s)
+    if sid=='42517a2e':
+        s=re.sub(r'<x-embed id="1a9cdc70" style="([^"]*)">.*?</x-embed>',
+                 r'<div id="nuage3d" data-prevent-swipe style="\1"></div>',s,flags=re.S)
+    if sid=='moteur-v3':
+        s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
+                 r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
+    if sid=='moteur-v1':
+        s=re.sub(r'<img src="img/616c21f866604983503061c5e5608d4e\.gif"[^>]*>',MOTEUR,s)
+    if sid=='moteur-v2':
+        s=re.sub(r'<img src="img/2e0a4e0eaef3d236e4d89055473715bc\.webp"[^>]*>\n?','',s)
+        s=re.sub(r'(<img src="img/[0-9a-f]+\.\w+" id="(f3fb247a|b6af75a4|ec600798|e7c67f1f)")',r'\1 class="fragment" data-fragment-index="0"',s)
+        x0=145+(1407.09-2560*705/1414)/2+835*705/1414; sc=705/1414
+        s=s.replace('</section>',matrix(SITES,{(0,0),(1,1),(2,2),(4,3)},x0,267+103*sc,416.5*sc,258.4*sc,34,40,0.65)+'\n</section>')
+    if sid=='36bea390':
+        s=re.sub(r'<img src="img/a6acad625d3c44eaeb6cb85f8858509b\.webp"[^>]*>\n?','',s)
+        s=re.sub(r'(<img src="img/[0-9a-f]+\.\w+" id="(c06aa9a4|5d36e899|adb056ae|ff2ca3a1|46ced1fc)")',r'\1 class="fragment" data-fragment-index="0"',s)
+        s=s.replace('</section>',matrix(STREAM,{(0,0),(1,0),(2,1),(4,4)},128+874*0.618,330-(1102*0.618-558)/2+106*0.618,332*0.618,(1022-106)/5*0.618,37,44,0.29)+'\n</section>')
+    s=embed_to_iframe(s)
+    if sid in FADE: s=s.replace('<section ','<section data-transition="fade" ',1)
+    sections.append(s)
+
+for f in used:
+    if os.path.dirname(os.path.abspath(f))!=OUT+'/img': shutil.copy(f, OUT+'/img/')
+# Page du moteur : copie conforme de la page en ligne + le mode diapo
+if os.path.exists(RECO):
+    eng=open(RECO,encoding='utf-8').read()
+    assert eng.count('</body>')==1
+    open(OUT+'/moteur/index.html','w',encoding='utf-8').write(eng.replace('</body>','<script src="diapo.js"></script>\n</body>'))
+    print('moteur copié depuis',RECO)
+else:
+    print('moteur non recopié (introuvable) :',RECO)
+page=f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu’est-ce qu’on regarde ce soir ? — Projet Data Films</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/adapt.css">
+<link rel="stylesheet" href="css/moteur.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+{chr(10).join(sections)}
+</div></div>
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/reveal/plugin/notes/notes.js"></script>
+<script src="lib/plotly/plotly.min.js"></script>
+<script>
+Reveal.initialize({{
+  width:1920, height:1080, margin:0, minScale:0.1, maxScale:3,
+  center:false, hash:true, controls:false, progress:true, slideNumber:false,
+  transition:'slide', transitionSpeed:'default', backgroundTransition:'none',
+  autoAnimateDuration:0.8,
+  plugins:[RevealNotes]
+}});
+</script>
+<script src="js/fit.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/nuage3d.js"></script>
+<script src="js/cadre-nav.js"></script>
+</body>
+</html>
+'''
+open(OUT+'/index.html','w',encoding='utf-8').write(page)
+print('slides',len(sections),'images',len(used), 'taille', len(page))

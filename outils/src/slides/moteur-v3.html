@@ -1,0 +1,62 @@
+<section id="moteur-v3" class="cr">
+<p class="eyebrow">3 · Le moteur, étape 3/3</p>
+<h2>Un profil → des films recommandés</h2>
+<x-embed style="position:absolute;bottom:160px;left:384px;width:1147px;height:688px;box-sizing:border-box" id="e3-1vz2oez"><!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#14213D}
+.card{position:absolute;inset:0;background:#F3F5F8;border-radius:20px;padding:26px 32px;display:flex;gap:40px}
+.left{width:420px;flex:none}.right{flex:1;min-width:0}
+h1{font-size:30px;margin:0 0 16px;font-weight:700}
+.s{margin-bottom:20px}.s.off{opacity:.35}
+.t{font-size:24px;font-weight:700}
+.tr{position:relative;height:10px;background:#D3D9E1;border-radius:5px;margin:18px 14px 14px}
+.k{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#1F5F8B;border:4px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.b{display:flex;justify-content:space-between;font-size:24px;color:#5F6B7A}
+.lab{font-size:24px;font-weight:700;color:#5F6B7A;letter-spacing:.02em;text-transform:uppercase}
+#nom{font-size:46px;font-weight:800;margin:2px 0 0;line-height:1.15}
+#cert{font-size:24px;color:#4A5568;margin:2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;grid-template-columns:290px 1fr 64px;align-items:center;gap:12px;height:30px;font-size:24px}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:16px;background:#E2E6EC;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}
+.row .v{text-align:right;color:#4A5568}
+#b2{display:flex;gap:24px;margin-top:18px}.bx{flex:1;min-width:0}
+.bx .nm{font-size:36px;font-weight:800;margin:2px 0 0}.bx .d{font-size:24px;color:#4A5568}
+#fl{margin-top:18px;transition:opacity .4s}
+#fl div{font-size:24px;line-height:31px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hid{visibility:hidden}
+</style></head><body><div class="card"><div class="left"><h1>Vos goûts</h1><div id="sl"></div></div>
+<div class="right"><div class="lab">Votre profil</div><div id="nom"></div><div id="cert"></div><div id="bars"></div>
+<div id="b2"><div class="bx" id="site"><div class="lab">Site de notation</div><div class="nm" id="sn"></div><div class="d" id="sd"></div></div>
+<div class="bx" id="strm"><div class="lab">Streaming</div><div class="nm" id="tn"></div><div class="d" id="td"></div></div></div>
+<div id="fl"><div class="lab">Films · ★ valeurs sûres · ◆ découvertes</div><div id="fi"></div></div></div></div>
+<script>
+const LV=3,K={"C":{"a1":[-5.404,-0.846,-0.587,-0.436,-0.335,-0.253,-0.185,-0.124,-0.071,-0.023,0.021,0.068,0.117,0.168,0.223,0.286,0.356,0.444,0.562,0.763,4.502],"a2":[-2.968,-0.576,-0.488,-0.436,-0.389,-0.346,-0.301,-0.255,-0.206,-0.153,-0.097,-0.037,0.031,0.102,0.181,0.267,0.368,0.488,0.648,0.901,3.576],"a3":[-4.605,-0.661,-0.45,-0.334,-0.256,-0.196,-0.146,-0.103,-0.066,-0.028,0.009,0.047,0.087,0.132,0.179,0.231,0.293,0.366,0.467,0.625,3.586]},"P":{"Divertissement léger":{"c":[-0.04,-0.3,-0.01],"col":"#E69F00","part":"43 %"},"Grand spectacle":{"c":[0.54,-0.02,0.14],"col":"#0072B2","part":"21 %"},"Cinéphiles du consensus":{"c":[-0.02,0.73,0.24],"col":"#009E73","part":"15 %"},"Art et essai":{"c":[-0.89,-0.02,0.03],"col":"#D55E00","part":"12 %"},"Polars et thrillers":{"c":[0.15,0.29,-0.72],"col":"#56B4E9","part":"9 %"}},"AF":{"Art et essai":{"SensCritique":0.653,"Letterboxd":0.401,"IMDb":-0.408,"TMDB":-0.433,"AlloCiné":-0.39},"Cinéphiles du consensus":{"SensCritique":0.279,"Letterboxd":0.311,"IMDb":0.1,"TMDB":-0.237,"AlloCiné":-0.439},"Polars et thrillers":{"SensCritique":-0.203,"Letterboxd":-0.23,"IMDb":0.221,"TMDB":0.083,"AlloCiné":0.193},"Divertissement léger":{"SensCritique":-0.193,"Letterboxd":0.076,"IMDb":-0.164,"TMDB":0.172,"AlloCiné":0.092},"Grand spectacle":{"SensCritique":-0.637,"Letterboxd":-0.43,"IMDb":0.288,"TMDB":0.48,"AlloCiné":0.448}},"SC":{"SensCritique":"#D55E00","Letterboxd":"#CC79A7","AlloCiné":"#E69F00","TMDB":"#56B4E9","IMDb":"#009E73"},"EC":{"Art et essai":{"Apple TV+":0.135,"MUBI":0.242,"Canal+":0.012,"HBO Max":-0.133,"Paramount+":-0.041,"Prime Video":-0.142,"Netflix":-0.101,"Disney+":-0.167},"Cinéphiles du consensus":{"Apple TV+":0.08,"MUBI":0.238,"Canal+":0.075,"HBO Max":0.084,"Paramount+":0.041,"Prime Video":0.042,"Netflix":0.002,"Disney+":0.058},"Polars et thrillers":{"Apple TV+":-0.051,"MUBI":-0.106,"Canal+":0.051,"HBO Max":0.09,"Paramount+":0.07,"Prime Video":0.065,"Netflix":0.043,"Disney+":-0.032},"Divertissement léger":{"Apple TV+":-0.041,"MUBI":-0.085,"Canal+":-0.068,"HBO Max":-0.062,"Paramount+":-0.042,"Prime Video":-0.025,"Netflix":-0.007,"Disney+":0.009},"Grand spectacle":{"Apple TV+":-0.123,"MUBI":-0.288,"Canal+":-0.069,"HBO Max":0.022,"Paramount+":-0.028,"Prime Video":0.06,"Netflix":0.062,"Disney+":0.132}},"ST":{"Apple TV+":"#555555","MUBI":"#D55E00","Canal+":"#444444","HBO Max":"#7A3FB8","Paramount+":"#0064FF","Prime Video":"#00A8E1","Netflix":"#E50914","Disney+":"#113CCF"}},FI=[["Le Seigneur des anneaux : Le Retour du roi (2003)","The Dark Knight : Le Chevalier noir (2008)","Le Seigneur des anneaux : Les Deux Tours (2002)","Spider-Man : Across the Spider-Verse (2023)","Gladiator (2000)"],["Parasite (2019)","The Dark Knight : Le Chevalier noir (2008)","La Cité de Dieu (2002)","Green Book : Sur les routes du Sud (2018)","Old Boy (2003)"],["Parasite (2019)","Whiplash (2014)","The Dark Knight : Le Chevalier noir (2008)","Eternal Sunshine of the Spotless Mind (2004)","Old Boy (2003)"],["The Dark Knight : Le Chevalier noir (2008)","Interstellar (2014)","Inception (2010)","Shutter Island (2010)","Le Prestige (2006)"],["The Dark Knight : Le Chevalier noir (2008)","Interstellar (2014)","Parasite (2019)","Snatch, tu braques ou tu raques (2000)","3 Idiots (2009)"]];
+const S=[[80,0,20,0],[0,90,30,0],[-95,20,0,0],[20,40,-90,0],[0,-60,0,60]];
+const SL=[["Type de cinéma","Intimiste","Blockbusters"],["Exigence","Films légers","Films encensés"],["Ambiance","Polars","Familial"],["Petit plus","Horreur","Romance"]];
+const $=i=>document.getElementById(i);
+$("sl").innerHTML=SL.map((s,i)=>`<div class="s${i==3&&LV<3?" off":""}"><div class="t">${s[0]}</div><div class="tr"><div class="k" id="k${i}"></div></div><div class="b">${i==3&&LV<3?"<span>Sert aux films (étape 3)</span>":`<span>${s[1]}</span><span>${s[2]}</span>`}</div></div>`).join("");
+if(LV<2)$("site").classList.add("hid");if(LV<3){$("strm").classList.add("hid");$("fl").classList.add("hid")}
+function vs(a,v){const p=50+45*(v/100),q=K.C[a],i=Math.min(19,Math.floor(p/5)),t=(p-5*i)/5;return q[i]+t*(q[i+1]-q[i])}
+const f2=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(2).replace(".",",");
+function upd(v){v.forEach((x,i)=>$("k"+i).style.left=(50+x/2)+"%");
+ const pos=[0,1,2].map(i=>vs("a"+(i+1),v[i]));
+ const cl=Object.entries(K.P).map(([n,p])=>({n,...p,d:Math.hypot(p.c[0]-pos[0],p.c[1]-pos[1],p.c[2]-pos[2])})).sort((a,b)=>a.d-b.d);
+ const w=cl.map(c=>Math.exp(-(c.d**2)/(2*.35**2))),T=w.reduce((a,b)=>a+b,0)||1;
+ const [p1,p2]=cl,ra=p1.d/p2.d;
+ $("nom").textContent=p1.n;$("nom").style.color=p1.col;
+ $("cert").textContent=ra<.6?`Profil net · ${p1.part} des spectateurs`:ra<.85?`Proche aussi de : ${p2.n}`:`À la frontière avec : ${p2.n}`;
+ $("bars").innerHTML=cl.map((c,i)=>{const p=Math.round(100*w[i]/T);return `<div class="row"><span class="n">${c.n}</span><div class="bar"><i style="width:${p}%;background:${c.col}"></i></div><span class="v">${p} %</span></div>`}).join("");
+ const sc=(A)=>Object.keys(A[p1.n]).map(pl=>({pl,s:cl.reduce((a,c,i)=>a+w[i]/T*A[c.n][pl],0)})).sort((a,b)=>b.s-a.s)[0];
+ const a=sc(K.AF);$("sn").textContent=a.pl;$("sn").style.color=K.SC[a.pl];$("sd").textContent="Proximité de goût : "+f2(a.s);
+ const b=sc(K.EC);$("tn").textContent=b.pl;$("tn").style.color=K.ST[b.pl];$("td").textContent="Ses films : "+f2(b.s)+" étoile";}
+let i=0,from=[0,0,0,0],t0=performance.now(),shown=-1;const MV=1500,HD=3700;
+const tgt=j=>LV<3?[...S[j].slice(0,3),0]:S[j];
+function fr(now){let e=now-t0;if(e>MV+HD){from=tgt(i);i=(i+1)%S.length;t0=now;e=0;$("fl").style.opacity=.15}
+ const k=Math.min(1,e/MV),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,to=tgt(i);
+ upd(from.map((x,j)=>x+(to[j]-x)*q));
+ if(k>=1&&shown!==i&&LV>2){shown=i;$("fi").innerHTML=FI[i].map((f,j)=>`<div>${j<3?"★":"◆"} ${f}</div>`).join("");$("fl").style.opacity=1}
+ requestAnimationFrame(fr)}
+upd([0,0,0,0]);requestAnimationFrame(fr);
+</script></body></html></x-embed>
+<p class="source" id="e4-1vz2oez">Catalogues des abonnements en France au 7 décembre 2026 (JustWatch, via TMDB) · démo : arthurchup.github.io/recommandations</p>
+<aside>Arthur. Le poids de la qualité dépend du curseur « exigence » : plus fort côté films encensés, plus faible côté films légers. Le curseur horreur ↔ romance donne un petit bonus aux films du genre choisi. Test sur les notes MovieLens : la qualité vue par les plateformes fait l’essentiel, la position sur les curseurs ajoute environ 10 % (+0,37 contre +0,33). Streaming : la page donne aussi « où trouver le plus de films recommandés », mais ce décompte favorise HBO Max, dont on voit une plus grande part du catalogue. Dans la démo, les films affichés sont ceux de la page en ligne pour ces 5 réglages.</aside>
+</section>
