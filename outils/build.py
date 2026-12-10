@@ -55,6 +55,15 @@ def embed_to_iframe(s):
         return f'<iframe class="embed" title="Démonstration du moteur de recommandation" style="{style}" srcdoc="{html.escape(body,quote=True)}"></iframe>'
     return re.sub(r'<x-embed([^>]*)>(.*?)</x-embed>',rep,s,flags=re.S)
 
+def fragment(s, ident, k):
+    """Ajoute class="fragment" et data-fragment-index à la balise d'id donné."""
+    m=re.search(r'<(p|img|div)\b[^>]*\bid="%s"[^>]*>'%re.escape(ident), s); assert m, ident
+    t=m.group(0)
+    if ' class="' in t: t=t.replace(' class="',' class="fragment ',1)
+    else: t=t.replace('<'+m.group(1),'<'+m.group(1)+' class="fragment"',1)
+    t=t.replace(' id="',' data-fragment-index="%d" id="'%k,1)
+    return s[:m.start()]+t+s[m.end():]
+
 # --- matrices HTML (slides 15 et 16) ---
 STOPS=['#67001f','#b2182b','#d6604d','#f4a582','#fddbc7','#f7f7f7','#d1e5f0','#92c5de','#4393c3','#2166ac','#053061']
 def hx(c): return tuple(int(c[i:i+2],16) for i in (1,3,5))
@@ -99,6 +108,17 @@ for i,sid in enumerate(deck['order'],1):
     if sid=='42517a2e':
         s=re.sub(r'<x-embed id="1a9cdc70" style="([^"]*)">.*?</x-embed>',
                  r'<div id="nuage3d" data-prevent-swipe style="\1"></div>',s,flags=re.S)
+    if sid=='donnees':
+        # apparitions : 0 colonne centrale, 1 fond gris + chiffres, 2 notes spectateurs, 3 flèches (chargement), 4 titre de droite + 4e ligne
+        ETAPES={0:['df1e3a51','e2-1xvt53','36f06924','c091f433'],
+                1:['6b154ba0','3188d095','83648657','d14a32a8','adb7f354','15798c73'],
+                2:['6f63f934','ac1241ec','6cdc57c5','9f23d068','b0d3eb69'],
+                3:[],
+                4:['d272b1b8','mds-num','mds-txt']}
+        for k,ids in ETAPES.items():
+            for i in ids: s=fragment(s,i,k)
+        s=s.replace('<svg class="connectors"','<svg class="connectors fragment chargement" data-fragment-index="3"')
+        s=s.replace('id="6b154ba0" style="','id="6b154ba0" data-h0="358" data-grow-at="4" style="')
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
@@ -160,7 +180,7 @@ Reveal.initialize({{
 <script src="js/moteur.js"></script>
 <script src="js/nuage3d.js"></script>
 <script src="js/cadre-nav.js"></script>
-<script src="js/hauteur.js"></script>
+<script src="js/hauteur.js"></script>\n<script src="js/animations.js"></script>
 </body>
 </html>
 '''
