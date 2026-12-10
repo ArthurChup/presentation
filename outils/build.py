@@ -128,7 +128,7 @@ MOTEUR='''<div id="moteur" data-prevent-swipe>
 <div class="m-right"><div class="m-nom"></div><div class="m-cert"></div><div class="m-bars"></div></div>
 </div>'''
 
-FADE={'pop-moyens','b4cf614a','a353e631'}
+FADE={'pop-moyens','b4cf614a'}
 sections=[]
 for i,sid in enumerate(deck['order'],1):
     s=open(f'{SRC}/slides/{sid}.html',encoding='utf-8').read().strip()

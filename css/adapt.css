@@ -12,3 +12,7 @@ html,body{background:#FFFFFF}
 /* Apparitions par groupe : fondu doux */
 .reveal .slides section .fragment{transition:opacity .45s ease,visibility .45s ease}
 .reveal .mx{position:absolute;left:0;top:0;width:0;height:0}
+
+/* slides 10 → 11 : pas de transition, seul le cadre rouge apparaît */
+@keyframes cadre-apparait{from{opacity:0}to{opacity:1}}
+.reveal section.present [id="29bce7fd"]{animation:cadre-apparait .5s ease .1s both}
