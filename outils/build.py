@@ -150,12 +150,6 @@ for i,sid in enumerate(ORDRE,1):
             for i in ids: s=fragment(s,i,k)
         s=s.replace('<svg class="connectors"','<svg class="connectors fragment chargement" data-fragment-index="3"')
         s=s.replace('id="6b154ba0" style="','id="6b154ba0" data-h0="358" data-grow-at="4" style="')
-    if sid=='star-audience':
-        # arrivée : titre + ligne tête d'affiche ; 1 : ligne réalisateur phare ; 2 : bloc parité
-        s=fragment_motif(s, r'<p [^>]*>(?=Avec réalisateur)', 0)
-        s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>× 20<)', 0)
-        s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>\+7 %<)', 0)
-        s=fragment(s, '21559b31', 1)
     if sid in ('axes','a353e631'):
         # ancienne liste masquée (garde la mise en page du bloc 42 → 8), remplacée par les vrais axes
         s=s.replace('<div class="axes">','<div class="axes" style="visibility:hidden">',1)
@@ -179,6 +173,9 @@ for i,sid in enumerate(ORDRE,1):
     if sid=='profils':
         # les 3 premiers axes, même dessin que les slides 10-11
         s=s.replace('</section>', axes_liste(n=3, x0=128, x1=869, y0=440, pas=120)+'\n</section>')
+    if sid=='42517a2e':
+        # nuage 3D en 3 temps (gérés par js/nuage3d.js) : axes seuls, un spectateur, nuage complet
+        s=s.replace('</section>','<span class="fragment etape-nuage" data-fragment-index="0"></span><span class="fragment etape-nuage" data-fragment-index="1"></span>\n</section>')
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
