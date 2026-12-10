@@ -51,11 +51,26 @@
     });
   }
 
+
+  // Slide 10 : petite matrice de nombres qui défilent sous la flèche ACP (≈ 2 s), puis s'efface
+  function calcul(el, on) {
+    if (!on) { clearInterval(el._t); clearTimeout(el._f); el.innerHTML = ""; el.style.opacity = ""; delete el.dataset.lance; return; }
+    if (el.dataset.lance) return;
+    el.dataset.lance = "1";
+    el.style.cssText += ";font:500 20px/1.35 'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;color:#8A94A6;text-align:right;white-space:pre;transition:opacity .6s";
+    const tirage = () => { let t = ""; for (let r = 0; r < 4; r++) { const l = [];
+      for (let c = 0; c < 3; c++) l.push(((Math.random() * 2 - 1) * (c ? 1 : 3)).toFixed(2).padStart(5)); t += l.join(" ") + "\n"; } return t; };
+    el.textContent = tirage(); el.style.opacity = "1";
+    el._t = setInterval(() => { el.textContent = tirage(); }, 70);
+    el._f = setTimeout(() => { clearInterval(el._t); el.style.opacity = "0"; }, 2000);
+  }
+
   function synchroniser() {
     document.querySelectorAll(".reveal .slides>section").forEach(sec => {
       const actif = sec === Reveal.getCurrentSlide();
       sec.querySelectorAll("svg.chargement").forEach(svg =>
         (actif && svg.classList.contains("visible")) ? demarrer(svg) : arreter(svg));
+      sec.querySelectorAll(".calcul").forEach(el => calcul(el, actif && el.classList.contains("visible")));
       sec.querySelectorAll("[data-h0]").forEach(el => {
         const etape = sec.querySelector(`.fragment[data-fragment-index="${el.dataset.growAt}"]`);
         el.style.height = (etape && etape.classList.contains("visible")) ? el.dataset.h1 : el.dataset.h0 + "px";

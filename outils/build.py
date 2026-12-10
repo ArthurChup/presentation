@@ -73,6 +73,26 @@ def fragment_motif(s, motif, k):
     t=re.sub(r'^<(\w+)', r'<\1 data-fragment-index="%d"'%k, t)
     return s[:m.start()]+t+s[m.end():]
 
+# --- slides 10-11 : liste des 8 axes dessinée en vrais axes (étiquettes aux deux bouts d'une flèche double)
+AXES=[('Grand spectacle','films confidentiels',1),('Films encensés','films mal notés',1),
+      ('Familial, animation','polar, thriller',1),('Romance','frisson (horreur, mystère)',1),
+      ('Comédie grand public','imaginaire',0),('Films portés par une actrice','polar',0),
+      ('Guerre et histoire','Comédies',0),('Curiosité','évasion romanesque',0)]
+AX_X0, AX_X1, AX_Y0, AX_PAS = 1039, 1792, 250, 78
+def axes_liste(classe=''):
+    lignes=[]; textes=[]
+    for k,(g,d,fort) in enumerate(AXES):
+        y=AX_Y0+k*AX_PAS; coul='#1F5F8B' if fort else '#14213D'; trait='#1F5F8B' if fort else '#8A94A6'; gr=700 if fort else 400
+        st=f'position:absolute;top:{y}px;margin:0;font-size:33px;line-height:1.2;font-weight:{gr};color:{coul};white-space:nowrap'
+        textes.append(f'<p style="{st};left:{AX_X0}px">{g}</p><p style="{st};left:{AX_X1}px;transform:translateX(-100%);text-align:right">{d}</p>')
+        ly=y+48
+        lignes.append(f'<line x1="{AX_X0+6}" y1="{ly}" x2="{AX_X1-6}" y2="{ly}" stroke="{trait}" stroke-width="3" marker-start="url(#axd-{"f" if fort else "l"})" marker-end="url(#axf-{"f" if fort else "l"})"/>'
+                      f'<line x1="{(AX_X0+AX_X1)//2}" y1="{ly-7}" x2="{(AX_X0+AX_X1)//2}" y2="{ly+7}" stroke="{trait}" stroke-width="3"/>')
+    marq=''.join(f'<marker id="axf-{n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
+                 f'<marker id="axd-{n}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="{c}"/></marker>' for n,c in (('f','#1F5F8B'),('l','#8A94A6')))
+    svg=f'<svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none" viewBox="0 0 1920 1080"><defs>{marq}</defs>{"".join(lignes)}</svg>'
+    return f'<div class="axes2{(" "+classe) if classe else ""}" style="position:absolute;left:0;top:0;width:0;height:0">{svg}{"".join(textes)}</div>'
+
 # --- matrices HTML (slides 15 et 16) ---
 STOPS=['#67001f','#b2182b','#d6604d','#f4a582','#fddbc7','#f7f7f7','#d1e5f0','#92c5de','#4393c3','#2166ac','#053061']
 def hx(c): return tuple(int(c[i:i+2],16) for i in (1,3,5))
@@ -134,6 +154,24 @@ for i,sid in enumerate(deck['order'],1):
         s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>× 20<)', 0)
         s=fragment_motif(s, r'<div [^>]*>(?=<p [^>]*>\+7 %<)', 0)
         s=fragment(s, '21559b31', 1)
+    if sid in ('axes','a353e631'):
+        # ancienne liste masquée (garde la mise en page du bloc 42 → 8), remplacée par les vrais axes
+        s=s.replace('<div class="axes">','<div class="axes" style="visibility:hidden">',1)
+        if sid=='axes':
+            s=s.replace('</section>', axes_liste('fragment')+'\n</section>')
+            s=s.replace('class="axes2 fragment"','class="axes2 fragment" data-fragment-index="3"')
+            s=fragment_motif(s, r'<p class="f"[^>]*>(?=42<)', 0)
+            s=fragment(s, '6d0f400d', 0)
+            s=fragment(s, 'd8092e36', 1)
+            s=fragment_motif(s, r'<p [^>]*>(?=ACP<)', 1)
+            s=s.replace('</section>', '<div class="calcul fragment" data-fragment-index="1" style="position:absolute;left:663px;top:596px;transform:translateX(-50%)"></div>\n</section>')
+            s=fragment_motif(s, r'<p [^>]*>(?=8<)', 2)
+            s=fragment(s, 'ebcf2915', 2)
+        else:
+            s=s.replace('</section>', axes_liste()+'\n</section>')
+            # cadre rouge recalé sur les 3 premiers axes
+            s=re.sub(r'(id="29bce7fd" style=")[^"]*"', r'\1position:absolute;border-radius:24px;top:%dpx;left:%dpx;width:%dpx;height:%dpx;border:5px solid #a61414;box-sizing:border-box"'
+                     % (AX_Y0-30, AX_X0-26, AX_X1-AX_X0+52, 2*AX_PAS+48+30+14), s)
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
