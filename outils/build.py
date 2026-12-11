@@ -79,6 +79,7 @@ AXES=[('Grand spectacle','Films confidentiels',1),('Films encensés','Films mal 
       ('Comédie grand public','Imaginaire',0),('Films portés par une actrice','Polar',0),
       ('Guerre et Histoire','Comédies',0),('Curiosité','Évasion romanesque',0)]
 AX_X0, AX_X1, AX_Y0, AX_PAS = 1039, 1792, 250, 78
+AX3_Y0, AX3_PAS = 386, 130  # slide ACP : les 3 axes principaux, centrés sur la flèche ACP
 def axes_liste(classe='', n=8, x0=AX_X0, x1=AX_X1, y0=AX_Y0, pas=AX_PAS):
     AX_X0, AX_X1 = x0, x1
     lignes=[]; textes=[]
@@ -150,32 +151,33 @@ for i,sid in enumerate(ORDRE,1):
             for i in ids: s=fragment(s,i,k)
         s=s.replace('<svg class="connectors"','<svg class="connectors fragment chargement" data-fragment-index="3"')
         s=s.replace('id="6b154ba0" style="','id="6b154ba0" data-h0="358" data-grow-at="4" style="')
+    if sid=='donnees-bis':
+        # copie de la slide 3 sans apparitions : tous les éléments arrivent en même temps
+        s=s.replace('<svg class="connectors"','<svg class="connectors chargement direct visible"')
     if sid in ('axes','a353e631'):
         # ancienne liste masquée (garde la mise en page du bloc 42 → 8), remplacée par les vrais axes
         s=s.replace('<div class="axes">','<div class="axes" style="visibility:hidden">',1)
         if sid=='axes':
-            s=s.replace('</section>', axes_liste('fragment')+'\n</section>')
+            s=s.replace('</section>', axes_liste('fragment', n=3, y0=AX3_Y0, pas=AX3_PAS)+'\n</section>')
             s=s.replace('class="axes2 fragment"','class="axes2 fragment" data-fragment-index="3"')
             s=fragment_motif(s, r'<p class="f"[^>]*>(?=42<)', 0)
             s=fragment(s, '6d0f400d', 0)
             s=fragment(s, 'd8092e36', 1)
             s=fragment_motif(s, r'<p [^>]*>(?=ACP<)', 1)
             s=s.replace('</section>', '<div class="calcul fragment" data-fragment-index="1" style="position:absolute;left:663px;top:596px;transform:translateX(-50%)"></div>\n</section>')
-            s=fragment_motif(s, r'<p [^>]*>(?=8<)', 2)
+            s=fragment_motif(s, r'<p [^>]*>(?=3<)', 2)
             s=fragment(s, 'ebcf2915', 2)
-            s=s.replace('</section>', '<div class="x-shape fragment" data-fragment-index="4" id="29bce7fd" style="position:absolute;border-radius:24px;top:%dpx;left:%dpx;width:%dpx;height:%dpx;border:5px solid #a61414;box-sizing:border-box"></div>\n</section>'
-                     % (AX_Y0-30, AX_X0-26, AX_X1-AX_X0+52, 2*AX_PAS+48+30+14))
+            # (cadre rouge autour des 3 premiers axes supprimé le 11/12 : seuls ces 3 axes sont affichés)
         else:
             s=s.replace('</section>', axes_liste()+'\n</section>')
             # cadre rouge recalé sur les 3 premiers axes
             s=re.sub(r'(id="29bce7fd" style=")[^"]*"', r'\1position:absolute;border-radius:24px;top:%dpx;left:%dpx;width:%dpx;height:%dpx;border:5px solid #a61414;box-sizing:border-box"'
                      % (AX_Y0-30, AX_X0-26, AX_X1-AX_X0+52, 2*AX_PAS+48+30+14), s)
-    if sid=='profils':
-        # les 3 premiers axes, même dessin que les slides 10-11
-        s=s.replace('</section>', axes_liste(n=3, x0=128, x1=869, y0=440, pas=120)+'\n</section>')
     if sid=='42517a2e':
         # nuage 3D en 3 temps (gérés par js/nuage3d.js) : axes seuls, un spectateur, nuage complet
         s=s.replace('</section>','<span class="fragment etape-nuage" data-fragment-index="0"></span><span class="fragment etape-nuage" data-fragment-index="1"></span>\n</section>')
+        # légende des 5 profils : apparaît en dernier
+        s=fragment(s, 'legende-profils', 2)
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)

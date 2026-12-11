@@ -22,7 +22,8 @@ Aucune connexion internet n'est nécessaire. Garder le dossier entier (ne pas d�
 
 ## Slides interactives
 - **Slide 5** : une ligne par appui, puis la conclusion.
-- **Slide 11** : nuage 3D (1er appui : un spectateur, 2e appui : le nuage complet). Il tourne seul ; glisser à la souris pour le tourner, molette pour zoomer.
+- **Slide 9** : rappel de la slide 3 « Nos données », tout apparaît d'un coup.
+- **Slide 11** : nuage 3D (1er appui : un spectateur, 2e appui : le nuage complet, 3e appui : la légende des 5 profils). Il tourne seul ; glisser à la souris pour le tourner, molette pour zoomer.
 - **Slide 12** : les 3 curseurs sont réels. Après avoir lâché un curseur, les flèches font de nouveau avancer la présentation.
 - **Slides 13 et 14** : arrivée sur la trame et les profils, 1er appui = logos, 2e appui = matrice.
 - **Slide 15** : le vrai moteur (copie de [arthurchup.github.io/recommandations](https://arthurchup.github.io/recommandations/)) en mode diapo. Même calcul, mêmes films ; les flèches font avancer la présentation une fois le curseur lâché.

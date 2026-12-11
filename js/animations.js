@@ -1,5 +1,5 @@
 // Animations liées aux apparitions (fragments) — slide 3 « TMDB, notre base de référence »
-// - svg.chargement : les flèches se tracent, puis des points vont des logos vers TMDB, en boucle ;
+// - svg.chargement : les flèches se tracent (sauf svg.direct : déjà tracées), puis des points vont des logos vers TMDB, en boucle ;
 // - [data-h0] : le fond gris garde sa hauteur de départ, puis s'agrandit à l'étape data-grow-at.
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -8,7 +8,8 @@
     if (svg.dataset.lance) return;
     svg.dataset.lance = "1";
     const lignes = [...svg.querySelectorAll("line")];
-    lignes.forEach(l => {
+    const direct = svg.classList.contains("direct");  // copie de la slide 3 : flèches déjà tracées
+    if (!direct) lignes.forEach(l => {
       const L = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
       l.dataset.marker = l.getAttribute("marker-end") || "";
       l.removeAttribute("marker-end");
@@ -37,7 +38,7 @@
           m.beginElementAt(retard); o.beginElementAt(retard);
         }
       });
-    }, 700);
+    }, direct ? 0 : 700);
   }
 
   function arreter(svg) {
