@@ -79,7 +79,7 @@ AXES=[('Grand spectacle','Films confidentiels',1),('Films encensés','Films mal 
       ('Comédie grand public','Imaginaire',0),('Films portés par une actrice','Polar',0),
       ('Guerre et Histoire','Comédies',0),('Curiosité','Évasion romanesque',0)]
 AX_X0, AX_X1, AX_Y0, AX_PAS = 1039, 1792, 250, 78
-AX3_Y0, AX3_PAS = 386, 130  # slide ACP : les 3 axes principaux, centrés sur la flèche ACP
+AX3_Y0, AX3_PAS = 419, 130  # slide ACP : les 3 axes principaux, centrés sur la flèche ACP
 def axes_liste(classe='', n=8, x0=AX_X0, x1=AX_X1, y0=AX_Y0, pas=AX_PAS):
     AX_X0, AX_X1 = x0, x1
     lignes=[]; textes=[]
@@ -162,6 +162,7 @@ for i,sid in enumerate(ORDRE,1):
             s=s.replace('class="axes2 fragment"','class="axes2 fragment" data-fragment-index="3"')
             s=fragment_motif(s, r'<p class="f"[^>]*>(?=42<)', 0)
             s=fragment(s, '6d0f400d', 0)
+            s=fragment(s, 'ex-variables', 0)  # exemples de variables, en colonne de table, avec « 42 variables »
             s=fragment(s, 'd8092e36', 1)
             s=fragment_motif(s, r'<p [^>]*>(?=ACP<)', 1)
             s=s.replace('</section>', '<div class="calcul fragment" data-fragment-index="1" style="position:absolute;left:663px;top:596px;transform:translateX(-50%)"></div>\n</section>')
