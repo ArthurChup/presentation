@@ -130,6 +130,7 @@ MOTEUR='''<div id="moteur" data-prevent-swipe>
 </div>'''
 
 FADE={'pop-moyens','b4cf614a'}
+MOT_ECH, MOT_TOP = 1.24, 222  # slide du vrai moteur : agrandissement et haut du cadre (en 16:10)
 sections=[]
 ORDRE=[x for x in deck['order'] if x!='a353e631']  # slide 11 fusionnée dans la 10 (cadre rouge en dernier)
 for i,sid in enumerate(ORDRE,1):
@@ -182,6 +183,11 @@ for i,sid in enumerate(ORDRE,1):
     if sid=='moteur-v3':
         s=re.sub(r'<x-embed style="([^"]*)" id="([^"]+)">.*?</x-embed>',
                  r'<iframe class="embed" id="\2" title="Moteur de recommandation" src="moteur/index.html#diapo" style="\1"></iframe>',s,flags=re.S)
+        # démonstrateur agrandi pour être lu de loin (11/12) : page diapo en 1342 x 688, agrandie 1,24 fois,
+        # placée directement en coordonnées 16:10 (slide exclue de hauteur.py) entre le titre et la ligne de sources
+        s=re.sub(r'(title="Moteur de recommandation" src="moteur/index.html#diapo" style=")[^"]*"',
+                 r'\1position:absolute;top:%dpx;left:128px;width:%dpx;height:688px;transform:scale(%s);transform-origin:0 0;box-sizing:border-box"'
+                 % (MOT_TOP, round(1664/MOT_ECH), MOT_ECH), s)
     if sid=='moteur-v1':
         s=re.sub(r'<img src="img/616c21f866604983503061c5e5608d4e\.gif"[^>]*>',MOTEUR,s)
     if sid=='moteur-v2':

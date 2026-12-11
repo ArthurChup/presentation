@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H0, H1 = 1080, 1200
+SANS_DECALAGE = {'moteur-v3'}  # éléments déjà placés en coordonnées 16:10 dans build.py
 URL = 'file://' + ROOT + '/index.html?mesure=1'
 
 MESURE = r"""(h) => {
@@ -108,6 +109,7 @@ for sa, sb in zip(A, B):
     for e in sa['el']:
         if 'lignes' in e:
             lignes.append([e['j'], [[round(dy_de(y1), 1), round(dy_de(y2), 1)] for y1, y2 in e['lignes']]])
+    if sa['id'] in SANS_DECALAGE: trad, lignes = [], []
     D[sa['id']] = {'el': trad, 'lignes': lignes}
     print(sa['id'], 'bandes', len(bandes), 'décalages', sorted({round(bd['dy']) for bd in bandes}))
 
